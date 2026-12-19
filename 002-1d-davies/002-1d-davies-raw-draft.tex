@@ -1,0 +1,2983 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,etoolbox}
+\usepackage{mathrsfs,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{linktoc=all,bookmarksopen=true,bookmarksnumbered=true,
+  pdfauthor={Jingyu Guo, Sihao Wang},
+  pdftitle={Cutoff for Davies dynamics on commuting spin chains (Raw draft)}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\makeatletter
+\patchcmd{\@starttoc}{\addvspace{32\p@\@plus14\p@}}{}{}{}
+\makeatother
+
+\newcommand{\cD}{\mathcal D}
+
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\RePart}{Re}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=*}
+
+\newcommand{\cA}{\mathcal A}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cJ}{\mathcal J}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\vecop}{vec}
+\DeclareMathOperator{\Trlin}{Tr_{\mathrm{lin}}}
+\DeclareMathOperator{\Aff}{Aff}
+\title[One-dimensional Davies cutoff]{Cutoff for Davies dynamics on commuting spin chains\\[3pt]\normalfont\small Raw draft}
+\author[Curated by Jingyu Guo $\cdot$ Sihao Wang]{\textit{Curated by}~Jingyu Guo\enspace$\cdot$\enspace Sihao Wang}
+\date{}\thanks{\textbf{AI statement.} The authors used GPT-6.1 in this work.}
+\begin{document}
+\maketitle
+\section{Model and main theorem}
+We prove trace-distance cutoff with a constant window for Davies dynamics on open chains with a fixed commuting interaction.
+
+\subsection{Model}
+\label{sec:model}
+Fix $d\ge2$, $\beta>0$, interaction range $R\ge1$ and strength bound $J$. Put $J_0=2^{2R}J$. The chain is $\Lambda_N=\{1,\ldots,N\}$ with $N\ge2$ and open boundaries.
+All logarithms are natural, and all traces are unnormalized.
+For states $\rho,\sigma$,
+\[
+D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma),
+\]
+with \(0\log0=0\) and the usual support convention.
+The symbols \(\norm{\cdot}\) and \(\norm{\cdot}_p\) denote the operator norm and Schatten norms.
+The completely bounded operator norm is denoted by \(\norm{\cdot}_{\mathrm{cb}}\).
+
+For a finite set \(U\subset\Lambda_N\), let
+\[
+U^{[h]}=\{i\in\Lambda_N\mid \dist(i,U)\leq h\},
+\qquad
+B(i,h)=\{i\}^{[h]}.
+\]
+Neighborhoods are clipped at the physical endpoints.
+The distance to an empty complement is infinite.
+
+The potential \(\Phi=\{\Phi_X\}\) is a single fixed family of pairwise commuting selfadjoint operators on \(\mathbb Z\).
+Each \(\Phi_X\) is supported on its finite set \(X\), and
+\[
+\norm{\Phi_X}\leq J,
+\qquad
+\Phi_X=0\quad\text{if }\diam(X)>R.
+\]
+Scalar empty-support terms may be omitted.
+For every nonempty finite physical set \(G\), put
+\begin{equation}\label{eq:open-gibbs}
+H_G=\sum_{X\subseteq G}\Phi_X,
+\qquad
+\sigma^G=\frac{e^{-\beta H_G}}{\Tr e^{-\beta H_G}}.
+\end{equation}
+On an interval these are the open-boundary restrictions.
+Every interaction sum in a current ambient interval contains only supports contained in that interval, and after a deletion it contains only retained interactions.
+Empty physical factors are interpreted as scalars.
+Complements and neighborhoods are taken in the current ambient interval.
+A support containing a site \(i\) is a subset of \([i-R,i+R]\) containing \(i\).
+There are at most \(2^{2R}\) such subsets.
+Hence
+\begin{equation}\label{eq:incident-bound}
+\sup_i\sum_{X\ni i}\norm{\Phi_X}\leq J_0.
+\end{equation}
+
+At each site, fix a complete Hermitian basis
+\[
+U_{i,0}=I,
+\qquad
+\frac1d\Tr_i(U_{i,a}U_{i,b})=\delta_{ab},
+\qquad 0\leq a,b<d^2.
+\]
+The independent bath couplings are
+\[
+S_{i,a}=\frac{U_{i,a}}d.
+\]
+Their completeness identity, including any untouched factors, is
+\begin{equation}\label{eq:basis-completeness}
+ \sum_{a=0}^{d^2-1}S_{i,a}XS_{i,a}
+ =\frac{I_i}{d}\otimes\Tr_iX=:E_i(X),
+ \qquad
+ \sum_{a=0}^{d^2-1}S_{i,a}^2=I.
+\end{equation}
+Indeed, \(U_{i,a}/\sqrt d\) is a Hilbert--Schmidt orthonormal basis.
+Changing this Kraus basis to matrix units gives the first identity; evaluation at \(X=I\) gives the second.
+Thus \(E_i\) erases site \(i\).
+
+The fixed rate functions are retained under every Hamiltonian restriction or deletion.
+They satisfy
+\begin{equation}\label{eq:bath-rates}
+\gamma_{i,a}(-\omega)=e^{-\beta\omega}\gamma_{i,a}(\omega),
+\qquad
+g_-\leq\gamma_{i,a}(\omega)\leq g_+
+\quad\text{for }\abs{\omega}\leq2J_0.
+\end{equation}
+
+Write \(H_G=\sum_E E P_E^G\).
+We use energy-lowering jumps
+\begin{equation}\label{eq:lowering-jumps}
+S_{i,a}^G(\omega)
+ =\sum_{E'-E=\omega}P_E^G S_{i,a}P_{E'}^G.
+\end{equation}
+Thus \([H_G,S_{i,a}^G(\omega)]=-\omega S_{i,a}^G(\omega)\).
+The Heisenberg generator is
+\begin{equation}\label{eq:davies-generator}
+\cD_G(X)=
+ \sum_{\substack{i\in G\\0\leq a<d^2\\\omega}}
+ \gamma_{i,a}(\omega)
+ \left(
+ S_{i,a}^G(\omega)^*X S_{i,a}^G(\omega)
+ -\frac12
+ \bigl\{S_{i,a}^G(\omega)^*S_{i,a}^G(\omega),X\bigr\}
+ \right),
+\end{equation}
+where \(\{Y,X\}=YX+XY\).
+We denote the \(i\)-th site summand by \(\cD_{G,i}\).
+Each site has unit clock.
+There is no division by \(\abs G\) and no additional Lamb shift.
+We write
+\[
+P_{G,t}=e^{t\cD_G},
+\qquad
+P_{G,t*}=e^{t\cD_{G,*}}.
+\]
+On \(\Lambda_N\), these become \(H_N,\sigma_N,\cD_N,P_{N,t}\).
+
+The generator uses the weak-coupling construction of Davies~\cite{Davies74}.
+The full onsite spanning model with independent diagonal site/channel baths is described in \cite[Section~IV.A and Lemma~11]{KB16}.
+Our normalized complete basis is an instance of that model; the factor \(1/d\) is fixed with the volume.
+The full onsite spans give the unique Gibbs fixed state on each closed interval.
+
+\subsection{Main result}
+Define
+\begin{equation}\label{eq:physical-profile}
+\begin{aligned}
+d_N(t)&=\frac12\max_\rho
+ \norm{P_{N,t*}(\rho)-\sigma_N}_1,\\
+t_N(\epsilon)&=\inf\{t\geq0\mid d_N(t)\leq \epsilon\},
+\qquad 0<\epsilon<1.
+\end{aligned}
+\end{equation}
+The median mixing time is \(m_N=t_N(1/2)\). We use the trace-distance
+cutoff convention of \cite[Definition~4]{KRW12}.
+The maximum includes all chain states, with arbitrary internal entanglement and coherence.
+
+\begin{thm}[Physical trace cutoff and its window]\label{thm:cutoff}
+For open restrictions of the fixed commuting potential with the specified onsite baths, the physical trace
+distance has cutoff at its median $m_N=\Theta(\log N)$. For every fixed $0<\zeta<1$,
+\begin{equation}\label{eq:cutoff-limits}
+ d_N((1-\zeta)m_N)\to1,\qquad d_N((1+\zeta)m_N)\to0 .
+\end{equation}
+For each fixed $0<\epsilon<1$, $t_N(\epsilon)=m_N+O_\epsilon(1)$ and
+$t_N(\epsilon)\ge c_\star\log N$ for sufficiently large $N$, with
+$c_\star=e^{-2\beta J_0}/[32d\,g_+(2R+1)]$.
+For every $0<\epsilon<1/2$ there exist $0<c_\epsilon\le C_\epsilon<\infty$,
+independent of $N$, such that for all $N\ge2$,
+\[
+ c_\epsilon\le t_N(\epsilon)-t_N(1-\epsilon)\le C_\epsilon .
+\]
+The same conclusions hold after adding the Hamiltonian term $i[H_N,\cdot]$.
+\end{thm}
+Conjugation by $e^{itH_N}$ multiplies each jump by a phase that cancels
+in its dissipator. Hence $\mathcal A_N=i[H_N,\cdot]$ commutes with $\cD_N$ and
+\begin{equation}\label{eq:interaction-picture}
+ e^{t(\mathcal A_N+\cD_N)_*}(\rho)=e^{-itH_N}P_{N,t*}(\rho)e^{itH_N}.
+\end{equation}
+This conjugation fixes $\sigma_N$ and preserves both trace distance and relative entropy.
+
+\section{Logarithmic mixing time}
+\label{sec:log-lower}
+
+\subsection{Gibbs bounds and entropy contraction}
+For a faithful state \(\sigma\), the GNS and KMS forms are
+\begin{equation}\label{eq:gns-kms}
+\langle X,Y\rangle_{\mathrm{GNS},\sigma}
+ =\Tr(\sigma X^*Y),
+\qquad
+\langle X,Y\rangle_{\mathrm{KMS},\sigma}
+ =\Tr(\sigma^{1/2}X^*\sigma^{1/2}Y).
+\end{equation}
+We use the sandwich map
+\(\Gamma_\sigma(Z)=\sigma^{1/2}Z\sigma^{1/2}\).
+For Hermitian \(Z\), arithmetic--geometric mean in a
+\(\sigma\)-eigenbasis gives
+\begin{equation}\label{eq:kms-norm-upper}
+ \norm Z_{\mathrm{KMS},\sigma}^2
+ \leq\Tr(\sigma Z^2)\leq\norm Z^2,
+\end{equation}
+since \(\sqrt{p_ap_b}\leq(p_a+p_b)/2\).
+For every Hermitian contraction \(F\), KMS Cauchy--Schwarz therefore
+bounds
+\(\abs{\Tr(F\Gamma_\sigma(Z))}
+=\abs{\langle F,Z\rangle_{\mathrm{KMS},\sigma}}\)
+by \(\norm Z_{\mathrm{KMS},\sigma}\).
+Trace/operator-norm duality yields
+\begin{equation}\label{eq:kms-trace-duality}
+ \norm{\Gamma_\sigma(Z)}_1
+ \leq\norm Z_{\mathrm{KMS},\sigma},
+ \qquad Z=Z^*.
+\end{equation}
+The rowwise reversibility calculation in Section~\ref{sec:reversibility} proves GNS and KMS selfadjointness, nonpositivity, and Gibbs stationarity.
+
+An idle reference is retained whenever a physical marginal is taken.
+Thus, if \(\rho\) is a state on the chain and a reference space, then
+\[
+\rho_U=\Tr_{\Lambda_N\setminus U}\rho
+\]
+still contains the reference.
+The notation \(\sigma_{N,U}\), or \(\sigma_U\) when \(N\) is fixed, denotes the true physical Gibbs marginal.
+The corresponding isolated Gibbs state is \(\sigma^U\) from \eqref{eq:open-gibbs}. These two states can differ at a cut.
+
+Deleting every interaction meeting \(U\) gives a sum \(K_U\) with
+\(\norm{K_U}\leq J_0\abs U\) by \eqref{eq:incident-bound}.
+The remaining Hamiltonian acts trivially on \(U\) and commutes with \(K_U\).
+Its Gibbs state has the form
+\(\sigma_0^{(U)}=I_U/d^{\abs U}\otimes\omega_{U^c}\).
+Comparing the commuting exponentials and their partition functions gives the full-state orders
+\begin{equation}\label{eq:gibbs-deletion}
+ e^{-2\beta J_0\abs U}\sigma_0^{(U)}
+ \leq\sigma_N
+ \leq e^{2\beta J_0\abs U}\sigma_0^{(U)}.
+\end{equation}
+The same comparison holds in every inherited ambient interval.
+
+We will use its quadratic-form consequence for arbitrary complex
+matrices. If faithful states satisfy \(a\tau\leq\sigma\leq b\tau\),
+with \(0<a\leq b\), then
+\begin{equation}\label{eq:kms-full-order}
+ a\norm Z_{\mathrm{KMS},\tau}^2
+ \leq\norm Z_{\mathrm{KMS},\sigma}^2
+ \leq b\norm Z_{\mathrm{KMS},\tau}^2,
+ \qquad Z\ \text{complex}.
+\end{equation}
+For positive definite \(0<A\leq B\) and \(s>0\), congruence by
+\((B+sI)^{-1/2}\) gives a positive matrix at most \(I\).
+Inverting in its eigenbasis and undoing the congruence gives
+\((A+sI)^{-1}\geq(B+sI)^{-1}\).
+Spectral diagonalization and the scalar identity
+\(\int_0^\infty t^{-1/2}(1+t)^{-1}\,dt=\pi\), obtained by \(t=u^2\), give
+\[
+ A^{1/2}=\frac1\pi\int_0^\infty
+ s^{-1/2}\bigl[I-s(A+sI)^{-1}\bigr]\,ds.
+\]
+
+The integrand is \(O(s^{-1/2})\) at zero and \(O(s^{-3/2})\) at
+infinity in norm.
+Resolvent order gives
+\(I-s(A+sI)^{-1}\leq I-s(B+sI)^{-1}\).
+Norm convergence permits integration, yielding \(A^{1/2}\leq B^{1/2}\).
+Applying this to the faithful-state orders gives
+\(\sqrt a\,\tau^{1/2}\leq\sigma^{1/2}
+\leq\sqrt b\,\tau^{1/2}\).
+For \(A\geq B\geq0\),
+\[
+ A^{\mathsf T}\otimes A-B^{\mathsf T}\otimes B
+ =(A^{\mathsf T}-B^{\mathsf T})\otimes A
+   +B^{\mathsf T}\otimes(A-B)\geq0.
+\]
+Vectorization proves \eqref{eq:kms-full-order}.
+This is a quadratic-form comparison, not a completely positive order
+between sandwich maps.
+
+Taking the \(U\)-marginal in \eqref{eq:gibbs-deletion} gives the local Gibbs floor
+\begin{equation}\label{eq:local-gibbs-floor}
+\sigma_{N,U}\geq e^{-B\abs U}I_U,
+\qquad
+\norm{\log\sigma_{N,U}}\leq B\abs U,
+\qquad
+B=\log d+2\beta J_0.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:entropy-ceiling}
+D(\rho\Vert\sigma_N)\leq BN
+\end{equation}
+for every physical state \(\rho\).
+Indeed, \(\Tr\rho\log\rho\leq0\), and \eqref{eq:local-gibbs-floor} bounds \(-\log\sigma_N\).
+
+The ordinary entropy contraction of \cite[Corollary~5.4]{KACR25} gives an exponent \(\alpha>0\), independent of the finite interval \(G\), such that
+\begin{equation}\label{eq:ordinary-contraction}
+D(P_{G,t*}(\rho)\Vert\sigma^G)
+ \leq e^{-\alpha t}D(\rho\Vert\sigma^G)
+\end{equation}
+for every physical state \(\rho\) and every \(t\geq0\).
+The Davies formula is described in \cite[Section~3.1]{KACR25}, and \cite[Corollary~5.4]{KACR25} permits every fixed finite range and finite inverse temperature for the associated family.
+The convention is \(\cI(\rho)\geq\alpha D(\rho\Vert\sigma)\), so \(\alpha\) is the entropy exponent.
+
+The constant may depend on the fixed potential and bath realization, including their range, bounds, normalization, and nondegeneracy data.
+Lemma~\ref{loc:lem:locality}\textup{(i)} computes each Bohr component from the incident Hamiltonian of norm at most \(J_0\).
+Thus all active frequencies lie in \([-2J_0,2J_0]\), also after restriction or deletion.
+The normalized complete basis and \(g_-,g_+\) specify our nondegeneracy assumptions and time unit; the published corollary need not state these numerical assumptions or give a constant uniform over bath realizations.
+Estimate \eqref{eq:ordinary-contraction} is ordinary physical entropy contraction: it supplies neither complete contraction with an idle reference nor relative return.
+For singular inputs, apply it to \((1-\delta)\rho+\delta\sigma^G\) and use continuity against faithful \(\sigma^G\).
+
+Quantum Pinsker \cite[eq.~(2.6)]{CL14}, ordinary contraction
+\eqref{eq:ordinary-contraction}, and the physical entropy ceiling
+\eqref{eq:entropy-ceiling}, followed by maximization over physical states
+and solution for the threshold, give
+\begin{equation}\label{eq:known-mixing-upper}
+d_N(t)\leq
+ \min\left\{1,\sqrt{\frac{NB}{2}}e^{-\alpha t/2}\right\},
+\qquad
+t_N(\epsilon)\leq
+ \alpha^{-1}\log_+\!\left(\frac{NB}{2\epsilon^2}\right),
+\end{equation}
+where \(\log_+x=\max\{0,\log x\}\).
+
+\subsection{Lower bound}
+\begin{prop}[Trace distance at logarithmic time]\label{prop:persistence}
+For the open chain with interaction range $R$ and upper bath rate $g_+$, put
+\begin{equation}\label{eq:cstar}
+c_\star=\frac{e^{-2\beta J_0}}{32d\,g_+(2R+1)}.
+\end{equation}
+There are a finite constant \(C_\star\) and an integer \(N_0\), depending only on the fixed model, such that
+\begin{equation*}\tag{I}\label{eq:main-strong-lower}
+d_N(c_\star\log N)
+ \geq1-C_\star\frac{\log N}{\sqrt N},
+\qquad N\geq N_0.
+\end{equation*}
+\end{prop}
+
+The onsite observables used below retain a detectable response at
+$c_\star\log N$. Two locality estimates allow us to combine their
+responses in a single physical test. Proposition~\ref{loc:prop:marginals}
+compares the Gibbs marginal on separated intervals with the product of
+its marginals. Lemma~\ref{loc:lem:locality} permits the evolution near
+each interval to be replaced by its isolated dynamics, with an error
+exponentially small in the collar width beyond the propagation distance.
+
+\section{Locality and separated tests}
+\subsection{Gibbs marginals on separated intervals}\label{sec:local-tools}
+
+\label{loc:subsec:covariance}
+
+For the static estimates, allow any finite chain with onsite dimension
+\(d\geq2\) and a potential of pairwise commuting selfadjoint operators
+\(\Phi_U\), each supported on \(U\), with edge diameter at most
+\(R\in\mathbb N_0\) and incident budget
+\(\sup_i\sum_{U\ni i}\norm{\Phi_U}\leq J_0\), as in
+Section~\ref{sec:model} and \eqref{eq:incident-bound}.
+These conventions include interval restrictions, interaction deletions,
+and the folded parameters \((d^2,R,2J_0)\) in
+Proposition~\ref{loc:prop:marginals}.
+The covariance proof uses the finite-range commuting positive-cut
+expansion of \cite[Section~4.1]{KK25}, with cancellation of every
+disconnected contribution.
+
+\begin{lem}[Uniform static covariance]
+\label{loc:lem:covariance}
+Assume the static-model conventions of
+Section~\ref{loc:subsec:covariance}, with \(R\geq1\), and put
+\[
+ c_{\mathrm{eq}}=\frac{e^{-4\beta RJ_0}}R.
+\]
+Let \(U,W\neq\varnothing\) be ordered supports,
+\(\max U<\min W\), and set \(s=\min W-\max U\).
+For arbitrary complex observables \(X_U,Y_W\),
+\begin{equation}
+\label{loc:eq:covariance}
+ \left|
+ \Tr(\sigma X_UY_W)
+ -\Tr(\sigma X_U)\Tr(\sigma Y_W)
+ \right|
+ \leq
+ 2e^{-c_{\mathrm{eq}}s}\|X_U\|\|Y_W\|.
+\end{equation}
+The constants do not depend on support sizes, volume, or translation
+invariance. They apply to every interval restriction and to every
+Hamiltonian obtained by deleting interactions.
+
+\end{lem}
+
+\begin{proof}
+For each nonempty interaction support define
+\[
+ h_U=\|\Phi_U\|\one_U-\Phi_U,\qquad H_+=\sum_Uh_U.
+\]
+These operators commute and satisfy
+\(0\leq h_U\leq2\|\Phi_U\|\one\).
+The operator \(H_+\) differs from \(-H\) by a scalar, so
+\(\sigma=e^{\beta H_+}/\Tr e^{\beta H_+}\).
+
+On two identical copies, set
+\[
+ h_U^{(2)}=h_U\otimes\one+\one\otimes h_U,\qquad
+ H_2=\sum_Uh_U^{(2)},\qquad
+ Z_2=\Tr e^{\beta H_2}=(\Tr e^{\beta H_+})^2.
+\]
+The \(h_U^{(2)}\) are commuting positive operators with
+\(\|h_U^{(2)}\|\leq4\|\Phi_U\|\).
+Their Gibbs state is \(\sigma\otimes\sigma\).
+
+A cut \(q\mid q+1\) is crossed by \(U\) if
+\(\min U\leq q<\max U\).
+Every crossing support contains a site among the \(R\) sites
+immediately to the left of the cut. Hence
+\[
+ \sum_{U\text{ crossing }q}\|\Phi_U\|\leq RJ_0.
+\]
+Choose the cuts
+\[
+ q_j=\max U+(j-1)R\leq\min W-1,\qquad 1\leq j\leq m.
+\]
+Their number is \(m=\lceil s/R\rceil\geq s/R\).
+An interaction crossing both \(q_j\) and \(q_j+R\) would have
+diameter at least \(R+1\), so no interaction crosses two chosen cuts.
+Let \(W_j\) be the sum of \(h_U^{(2)}\) crossing \(q_j\).
+Then
+\[
+ 0\leq W_j\leq4RJ_0\one,
+\]
+and the \(W_j\) commute with each other and with \(H_2\).
+Deleting \(W_j\) removes every interaction across that cut.
+
+Define
+\[
+ \Psi=(X_U\otimes\one)(Y_W\otimes\one-\one\otimes Y_W),
+ \qquad
+ G=e^{\beta H_2}\prod_{j=1}^m(\one-e^{-\beta W_j}).
+\]
+Here \(\|\Psi\|\leq2\|X_U\|\|Y_W\|\), and
+\[
+ \frac{\Tr(\Psi e^{\beta H_2})}{Z_2}
+ =
+ \Tr(\sigma X_UY_W)-\Tr(\sigma X_U)\Tr(\sigma Y_W).
+\]
+Expanding the product gives
+\[
+ G=\sum_{J\subseteq\{1,\ldots,m\}}(-1)^{|J|}
+ e^{\beta(H_2-\sum_{j\in J}W_j)}.
+\]
+For a nonempty \(J\), choose \(j\in J\).
+The remaining Hamiltonian factors across the cut \(q_j\), in each
+of the two identical copies.
+The observable \(X_U\) is left of that cut and \(Y_W\) is right of it.
+If \(T\) is the unnormalized right Gibbs factor, the right trace
+of the difference in \(\Psi\) is
+\[
+ \Tr(Y_WT)\Tr T-\Tr T\,\Tr(Y_WT)=0.
+\]
+Thus every nonempty-\(J\) term has zero trace against \(\Psi\), even
+for complex observables. Consequently,
+\[
+ \Tr(\Psi G)=\Tr(\Psi e^{\beta H_2}).
+\]
+
+Put \(\theta=1-e^{-4\beta RJ_0}\).
+Spectral calculus gives
+\(0\leq\one-e^{-\beta W_j}\leq\theta\one\).
+All factors commute, so
+\[
+ 0\leq G\leq\theta^m e^{\beta H_2}.
+\]
+Trace duality for the positive operator \(G\) now gives
+\[
+ \frac{|\Tr(\Psi G)|}{Z_2}
+ \leq2\|X_U\|\|Y_W\|\theta^m.
+\]
+With \(u=e^{-4\beta RJ_0}\),
+\[
+ \theta^m=(1-u)^m\leq e^{-um}
+ \leq e^{-us/R}=e^{-c_{\mathrm{eq}}s}.
+\]
+This proves \eqref{loc:eq:covariance}.
+If \(J_0=0\), the product defining \(G\) is zero and the covariance
+vanishes; the displayed estimate remains valid.
+
+Restrictions and deletions preserve commutativity, range, and the
+incident norm budget. Every estimate above therefore retains its
+constants.
+\end{proof}
+
+\smallskip\noindent\textit{Separated and deep Gibbs marginals.} \label{loc:subsec:marginals}
+
+\begin{prop}[Separated and deep Gibbs marginals]
+\label{loc:prop:marginals}
+For commuting interactions of range $R\ge1$ with incident bound $J_0$,
+There are constants \(K_{\mathrm{rel}}\geq1\),
+\(c_{\mathrm{rel}}>0\), and an integer \(\ell_{\mathrm{sep}}\geq1\),
+depending only on \(\beta,d,R,J_0\), such that
+\[
+ \delta(\ell)=K_{\mathrm{rel}}e^{-c_{\mathrm{rel}}\ell}
+ \leq\frac12
+ \qquad(\ell\geq\ell_{\mathrm{sep}})
+\]
+and the following assertions hold.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item
+Let \(E\) be a nonempty interval and let \(F\) be any nonempty physical
+set, possibly disconnected. If
+\(\dist(E,F)\geq\ell\geq\ell_{\mathrm{sep}}\), then
+\begin{equation}
+\label{loc:eq:separated-order}
+ (1-\delta(\ell))\sigma_E\otimes\sigma_F
+ \leq\sigma_{EF}
+ \leq(1+\delta(\ell))\sigma_E\otimes\sigma_F.
+\end{equation}
+
+\item
+Let \(C_1,\ldots,C_f\) be disjoint nonempty intervals at pairwise
+distances at least \(\ell\geq\ell_{\mathrm{sep}}\), and put
+\(V=\bigcup_jC_j\). Then, with all logarithms embedded on \(V\),
+\begin{equation}
+\label{loc:eq:many-core-order}
+\begin{aligned}
+ (1-\delta(\ell))^{f-1}\bigotimes_j\sigma_{C_j}
+ &\leq\sigma_V
+ \leq(1+\delta(\ell))^{f-1}\bigotimes_j\sigma_{C_j},\\
+ \left\|\log\sigma_V-\sum_j\log\sigma_{C_j}\right\|
+ &\leq2(f-1)\delta(\ell).
+\end{aligned}
+\end{equation}
+
+\item
+Let \(W\) be a nonempty interval and let \(E\subseteq W\) be a nonempty
+interval satisfying
+\(\dist(E,\Lambda\setminus W)\geq\ell\geq\ell_{\mathrm{sep}}\).
+Write \(\sigma_E^W=(\sigma^W)_E\). Then
+\begin{equation}
+\label{loc:eq:deep-order}
+\begin{aligned}
+ (1-\delta(\ell))\sigma_E^W
+ &\leq\sigma_E
+ \leq(1+\delta(\ell))\sigma_E^W,\\
+ \|\log\sigma_E-\log\sigma_E^W\|
+ &\leq2\delta(\ell).
+\end{aligned}
+\end{equation}
+For \(W=\Lambda\), these are equalities and the distance is infinity.
+\end{enumerate}
+
+All operator inequalities persist after tensoring with the identity on
+any finite reference. The same constants work under interval restriction
+and interaction deletion.
+\end{prop}
+
+\begin{proof}
+\smallskip
+\noindent\textbf{Relative order across a buffer.}
+
+First partition \(\Lambda=A\sqcup B\sqcup C\) into consecutive nonempty
+intervals, with \(b=|B|\geq2R\).
+Write \(H=H_A+H_B+H_C+V_L+V_R\), where \(V_L,V_R\) contain the
+interactions crossing the two cuts.
+These operators commute, satisfy
+\(\|V_L\|,\|V_R\|\leq v_\partial:=RJ_0\), and meet collars of at most
+\(R\) sites on each side. No interaction crosses both cuts.
+Set \(Q_L=e^{-\beta V_L}\), \(Q_R=e^{-\beta V_R}\), and
+\[
+ \begin{gathered}
+ \sigma_{\mathrm{prod}}=\sigma^A\otimes\sigma^C,\qquad
+ K=\Tr_B[(\one_{AC}\otimes\sigma^B)Q_LQ_R],\\
+ M_L=\Tr_B[(\one_A\otimes\sigma^B)Q_L],\qquad
+ M_R=\Tr_B[(\sigma^B\otimes\one_C)Q_R],\qquad
+ K_0=M_L\otimes M_R.
+ \end{gathered}
+\]
+Commutation with the isolated Hamiltonians makes these partial traces
+positive and gives
+\[
+ M_L,M_R\geq e^{-\beta v_\partial}I,\qquad
+ K,K_0\geq e^{-2\beta v_\partial}I.
+\]
+Both \(K,K_0\) commute with \(\sigma_{\mathrm{prod}}\), and
+\[
+ \sigma_{AC}=\frac{\sigma_{\mathrm{prod}}K}{z},
+ \qquad z=\Tr(\sigma_{\mathrm{prod}}K).
+\]
+Replacing \(K\) by \(K_0\) and normalizing gives
+\(\widehat\sigma_A\otimes\widehat\sigma_C\), where
+\(\widehat\sigma_A=\sigma^AM_L/\Tr(\sigma^AM_L)\) and
+\(\widehat\sigma_C=\sigma^CM_R/\Tr(\sigma^CM_R)\).
+
+Expand the two crossing operators in norm-one matrix units on their
+outer collars. There are at most \(d^{4R}\) coefficient pairs.
+The \(B\)-coefficients are compressions of \(Q_L,Q_R\), have norm at
+most \(e^{\beta v_\partial}\), and are separated by
+\(b-2R+1\). Lemma~\ref{loc:lem:covariance} therefore gives
+\[
+ \|K-K_0\|\leq e_b,\qquad
+ e_b=2d^{4R}e^{2\beta v_\partial}
+ e^{-c_{\mathrm{eq}}(b-2R+1)}.
+\]
+Put \(\eta_b=e_be^{2\beta v_\partial}\).
+The lower bound on \(K_0\) implies
+\((1-\eta_b)K_0\leq K\leq(1+\eta_b)K_0\).
+For \(\eta_b\leq1/4\), congruence and trace normalization, with
+\(a=(1-\eta_b)/(1+\eta_b)\), give
+\(a\,\widehat\sigma_A\otimes\widehat\sigma_C
+\leq\sigma_{AC}\leq
+a^{-1}\widehat\sigma_A\otimes\widehat\sigma_C\).
+Taking marginals and substituting back gives
+\(a^3\sigma_A\otimes\sigma_C\leq\sigma_{AC}
+\leq a^{-3}\sigma_A\otimes\sigma_C\).
+Since
+\[
+ 1-a^3\leq a^{-3}-1
+ =\frac{6\eta_b+2\eta_b^3}{(1-\eta_b)^3}\leq16\eta_b,
+\]
+the relative error is at most
+\[
+ 32d^{4R}e^{4\beta RJ_0}
+ e^{-c_{\mathrm{eq}}(b-2R+1)}.
+\]
+The collar dimensions, rather than the endpoint sizes, control this
+estimate.
+
+\smallskip
+\noindent\textbf{An interval and a remote set.}
+
+For connected \(E\) and arbitrary remote \(F\), choose a midpoint
+\(z\in E\), put \(h=\max_{x\in E}|x-z|\), and group sites by their
+distance from \(z\).
+Each fiber has at most two sites. The distance map is \(1\)-Lipschitz,
+so the grouped interactions retain range \(R\).
+Combining identical grouped supports preserves commutativity and gives
+incident bound \(2J_0\). Pad singleton fibers with independent tracial
+sites; the resulting parameters are \((\beta,d^2,R,2J_0)\).
+The prefix through radius \(h\) contains \(E\) and at most one surplus
+site. If \(\dist(E,F)\geq\ell\), every site of \(F\) has radius at least
+\(h+\ell-1\), leaving at least \(\ell-2\) buffer groups.
+Apply the preceding endpoint comparison to the folded chain and trace
+out surplus sites and padding. This gives an order against the true
+product marginals.
+
+For explicit constants, put
+\(c=e^{-8\beta RJ_0}/R\) and
+\(\widetilde K=32d^{8R}e^{8\beta RJ_0+c(2R+1)}\).
+At separation \(r\geq2R+2\), the folded error is at most
+\(\widetilde K e^{-cr}\) whenever this is at most \(1/2\);
+the corresponding \(\eta_b\) is at most
+\(\widetilde K e^{-cr}/16\).
+Take
+\begin{equation}\label{loc:eq:relative-constants}
+ c_{\mathrm{rel}}=c,\qquad
+ K_{\mathrm{rel}}=\widetilde K e^{cR},\qquad
+ \ell_{\mathrm{sep}}=
+ \max\left\{3R+2,\
+ \left\lceil c^{-1}\log(2K_{\mathrm{rel}})\right\rceil\right\}.
+\end{equation}
+This proves \eqref{loc:eq:separated-order} and reserves the range shift
+needed below.
+Insert separated cores successively, applying that order to the new
+interval and the possibly disconnected union of its predecessors.
+This proves \eqref{loc:eq:many-core-order}.
+Logarithm monotonicity and
+\(\max\{-\log(1-\delta),\log(1+\delta)\}\leq2\delta\) give
+the logarithm bound in \eqref{loc:eq:many-core-order}; the tensor logarithm
+is the sum of the embedded factor logarithms. For one core both statements are equalities.
+
+\smallskip
+\noindent\textbf{Marginals deep inside a cut interval.}
+
+For the deep comparison, let \(V_\partial\) contain the interactions
+crossing \(W:W^c\), and set
+\(B_0=\{i\in W\mid\dist(i,W^c)\leq R\}\).
+If \(V_\partial=0\), the comparison is equality.
+Otherwise let \(\sigma^{\mathrm{out}}\) be the isolated Gibbs state of
+the retained Hamiltonian on \(W^c\). The matrix
+\[
+ T_{B_0}=\Tr_{W^c}\bigl[
+ (I_W\otimes\sigma^{\mathrm{out}})e^{-\beta V_\partial}\bigr]
+\]
+is strictly positive, supported on \(B_0\), and commutes with
+\(\sigma^W\). Exact factorization gives
+\[
+ \sigma_W=\frac{\sigma^WT_{B_0}}z,\qquad
+ z=\Tr(\sigma^WT_{B_0})>0.
+\]
+Because \(\dist(E,B_0)\geq\ell-R\), the folded separated order in
+\(\sigma^W\) has error at most
+\(\widetilde K e^{-c(\ell-R)}=\delta(\ell)\).
+The constants in \eqref{loc:eq:relative-constants} ensure its buffer
+and error conditions.
+Apply the positive map
+\(X\mapsto\Tr_{B_0}[(I_E\otimes T_{B_0}^{1/2})
+X(I_E\otimes T_{B_0}^{1/2})]\).
+The joint comparator maps to \(z\sigma_E\), while its product comparator
+maps to
+\(\sigma_E^W\Tr(\sigma_{B_0}^WT_{B_0})=z\sigma_E^W\).
+The common trace \(z\) cancels, proving the order in
+\eqref{loc:eq:deep-order}; logarithm monotonicity gives the logarithm
+bound in the same formula group.
+For \(W=\Lambda\), the marginals agree.
+All orders survive identity amplification. Restrictions and deletions
+preserve every support, norm, and commutativity bound used here.
+\end{proof}
+
+\subsection{Localization and reversibility of the Davies dynamics}
+
+\label{loc:subsec:dynamics}
+
+All regional semigroups below are built from the actual restricted Hamiltonians.
+A map supported on \(U\) acts on \(\cB(\cH_U)\) and is tensored with the identity on the complement.
+Its completely bounded norm includes every finite untouched reference.
+Diamond norms are unhalved.
+
+\begin{lem}[Local rows and actual cut comparison]\label{loc:lem:locality}
+For an inherited finite interval \(G\), put
+\[
+ H_i=\sum_{\substack{U\subseteq G\\i\in U}}\Phi_U,
+ \qquad B_i=G\cap[i-R,i+R].
+\]
+The following assertions hold.
+\begin{enumerate}
+\item
+Every Bohr component at \(i\) is computed exactly from \(H_i\) and is supported on \(B_i\).
+Its frequency lies in \([-2J_0,2J_0]\), there are at most \(d^{2(2R+1)}\) distinct frequencies, and
+\(\norm{S_{i,a}^G(\omega)}\leq\norm{S_{i,a}}\).
+Each row is a supported GKLS generator, annihilates \(I\), and satisfies
+\begin{equation}\label{loc:eq:row-bound}
+ \norm{\cD_{G,i}}_{\mathrm{cb}}\leq2g_+.
+\end{equation}
+Deleting interactions leaves a row unchanged unless its site belongs to a deleted support.
+Every row difference is supported on \(B_i\), annihilates \(I\), and has completely bounded norm at most \(4g_+\).
+In particular, \(\cD_{G,i}=\cD_{B_i,i}\), with the latter row embedded in \(G\).
+These row assertions hold on arbitrary finite physical sets; a support bound \(|B_i|\leq b\) gives at most \(d^{2b}\) frequencies.
+
+\item
+Let \(X\) be supported on \(\mathsf R\otimes S\), where \(S\neq\varnothing\) and \(\mathsf R\) is any finite untouched reference.
+For \(V\supseteq S\), let \(\mathbb E_V\) be tracial retention of \(V\), amplified by the reference identity.
+Then
+\begin{equation}\label{loc:eq:input-localization}
+ \norm{P_{G,t}X-\mathbb E_VP_{G,t}X}
+ \leq C_{\mathrm{in}}|S|
+ e^{vt-\dist(S,G\setminus V)/2}\norm X.
+\end{equation}
+
+Let \(V_1,\ldots,V_m\) be disjoint nonempty regions, with
+\(\varnothing\neq S_j\subseteq V_j\), and put
+\[
+ S=\bigcup_jS_j,\qquad
+ \ell=\min_j\dist(S_j,G\setminus V_j),\qquad
+ M_{j,t}=\Tr_{V_j\setminus S_j}P_{V_j,t*}.
+\]
+Then
+\begin{equation}\label{loc:eq:many-cut-channel}
+ \left\|
+ \Tr_{G\setminus S}P_{G,t*}
+ -\left(\bigotimes_jM_{j,t}\right)
+       \Tr_{G\setminus\bigcup_jV_j}
+ \right\|_\diamond
+ \leq C_{\mathrm{loc}}|S|t\,e^{vt-\ell/2}.
+\end{equation}
+The adjoint observable comparison has the same bound multiplied by \(\norm X\), uniformly over finite references.
+The one-region case compares \(P_{G,t}X\) with \(P_{V,t}X\).
+When \(V=G\), the comparison is exact.
+The tensor product in \eqref{loc:eq:many-cut-channel} acts on the entire joint input marginal, with arbitrary entanglement.
+\end{enumerate}
+Sufficient constants are
+\begin{equation}\label{loc:eq:locality-constants}
+ \begin{gathered}
+ C_0=(2R+1)e^R,\qquad
+ v=2g_+(4R+1)e^{2R},\qquad
+ Q=\frac{1+e^{-1/2}}{1-e^{-1/2}},\\
+ C_{\mathrm{in}}=2C_0Q,\qquad
+ C_{\mathrm{def}}=4g_+C_0Q,\qquad
+ C_{\mathrm{loc}}=e^{R/2}C_{\mathrm{def}}.
+ \end{gathered}
+\end{equation}
+The propagation estimates use only row support, complete contractivity, and the row norm bound.
+\end{lem}
+
+\begin{proof}
+Since \(H_G-H_i\) commutes with \(H_i\) and acts away from the onsite
+coupling,
+\(e^{isH_G}S_{i,a}e^{-isH_G}
+=e^{isH_i}S_{i,a}e^{-isH_i}\).
+Write \(H_i=\sum_k kQ_k\) on \(B_i\), with \(\norm{H_i}\leq J_0\).
+Ces\`aro averaging the Fourier coefficients gives
+\begin{equation}\label{loc:eq:local-bohr}
+ S_{i,a}^G(\omega)=\sum_{l-k=\omega}Q_kS_{i,a}Q_l.
+\end{equation}
+The support lies in \(B_i\), and differences of its local eigenvalues
+lie in \([-2J_0,2J_0]\). There are at most \(d^{2|B_i|}\) such differences.
+At fixed \(\omega\), distinct incoming energy spaces in
+\eqref{loc:eq:local-bohr} have orthogonal outgoing energy spaces.
+This gives \(\norm{S_{i,a}^G(\omega)}\leq\norm{S_{i,a}}\), including
+degenerate local energies.
+Averaging the product of the local evolution with its adjoint and
+using \eqref{eq:basis-completeness} gives
+\[
+ \sum_{a,\omega}S_{i,a}^G(\omega)^*S_{i,a}^G(\omega)
+ =\lim_{T\to\infty}\frac1{2T}
+   \int_{-T}^T e^{isH_i}\Bigl(\sum_aS_{i,a}^2\Bigr)e^{-isH_i}\,ds
+ =I.
+\]
+Thus the loss operator \(G_i\) is at most \(g_+I\).
+The gain map has completely bounded norm \(\norm{G_i}\), by its
+Stinespring representation and evaluation at \(I\); the two loss
+multiplications give \eqref{loc:eq:row-bound}.
+The GKLS formula also gives annihilation of \(I\).
+Deleting interactions changes \(H_i\) only at sites in their supports.
+The remaining incident terms are all supported on \(B_i\), so
+\eqref{loc:eq:local-bohr} gives the closed-ball identity for both
+Hamiltonians. Their row difference has norm at most \(4g_+\).
+These arguments apply on arbitrary finite physical sets.
+
+\smallskip
+\noindent\textbf{Propagation from finitely supported rows.}
+
+For propagation, write \(\lambda=2g_+\), and amplify all maps by the reference identity.
+Sums of GKLS rows generate completely positive unital semigroups
+\cite{GKS76,Lindblad76}. Their Stinespring representations \cite{Stinespring55} give complete contractivity.
+Fix \(S,X\), and define
+\[
+ c_i(t)=\sup_{\mathcal K}\norm{\mathcal K P_{G,t}X},
+\]
+where \(\mathcal K\) is supported on \(B_i\), annihilates \(I\), and has completely bounded norm at most one.
+Thus \(c_i(t)\leq\norm X\).
+Rows whose balls miss \(B_i\) commute with \(\mathcal K\) and generate
+a complete contraction.
+Variation of constants against their semigroup, using the admissible
+maps \(\cD_{G,j}/\lambda\), gives
+\[
+ c_i(t)\leq\norm X f_i+
+ \lambda\sum_jM_{ij}\int_0^t c_j(s)\,ds,
+ \qquad
+ f_i=\mathbf1_{\{\dist(i,S)\leq R\}},
+ \quad M_{ij}=\mathbf1_{\{|i-j|\leq2R\}}.
+\]
+The row sums are at most \(\nu=4R+1\).
+Volterra iteration gives
+\(c(t)\leq\norm X e^{\lambda tM}f\):
+the remainder is bounded by
+\(\norm X(\lambda\nu t)^{n+1}/(n+1)!\) and tends to zero.
+A length-\(n\) path has steps at most \(2R\) and at most \(\nu^n\)
+choices, so
+\[
+ (M^n)_{ij}\leq\nu^ne^{2Rn-|i-j|},
+ \qquad
+ (e^{\lambda tM})_{ij}\leq e^{vt-|i-j|}.
+\]
+Using \(f_j\leq\sum_{u\in S}\mathbf1_{\{|j-u|\leq R\}}\) and summing its at most \(2R+1\) sites per \(u\) gives
+\begin{equation}\label{loc:eq:influence}
+ \norm{\mathcal K P_{G,t}X}
+ \leq C_0\norm{\mathcal K}_{\mathrm{cb}}\norm X e^{vt}
+       \sum_{u\in S}e^{-|i-u|}.
+\end{equation}
+
+For any nonempty \(D\subseteq G\), the spatial sum satisfies
+\begin{equation}\label{loc:eq:spatial-sum}
+ \sum_{i\in D,u\in S}e^{-|i-u|}
+ \leq e^{-\dist(S,D)/2}
+       \sum_{u\in S,i\in D}e^{-|i-u|/2}
+ \leq Q|S|e^{-\dist(S,D)/2}.
+\end{equation}
+The map \(\id-E_i\) from \eqref{eq:basis-completeness} is supported on \(B_i\), annihilates \(I\), and has completely bounded norm at most two.
+The site erasures commute, and
+\(\mathbb E_V=\prod_{i\in G\setminus V}E_i\).
+Telescoping this product and using contractivity gives
+\[
+ \norm{P_{G,t}X-\mathbb E_VP_{G,t}X}
+ \leq2\sum_{i\in G\setminus V}c_i(t).
+\]
+Equations \eqref{loc:eq:influence} and \eqref{loc:eq:spatial-sum} prove \eqref{loc:eq:input-localization}.
+For an empty erased set, \(\mathbb E_V\) is the identity.
+
+\smallskip
+\noindent\textbf{Comparison with the cut generator.}
+
+For the actual cut, partition \(G\) into the \(V_j\) and their exterior, omitting an empty exterior.
+Retain exactly the interactions contained in one partition member, and write \(P_{\mathrm{cut},t}\) for its semigroup.
+At a site in \(V_j\), the incident Hamiltonian is precisely the one computed from \(H_{V_j}\).
+Formula \eqref{loc:eq:local-bohr}, with the separate bath labels and inherited rate functions, therefore gives
+\begin{equation}\label{loc:eq:exact-cut}
+ P_{\mathrm{cut},t}
+ =\left(\bigotimes_jP_{V_j,t}\right)
+       \otimes P_{G\setminus\bigcup_jV_j,t}.
+\end{equation}
+
+Let \(D_{\mathrm{def}}\) be the union of the deleted supports.
+If \(i\in D_{\mathrm{def}}\setminus V_j\), then its distance from \(S_j\) is at least \(\ell_j=\dist(S_j,G\setminus V_j)\).
+If \(i\in D_{\mathrm{def}}\cap V_j\), a deleted support containing \(i\) also contains \(x\notin V_j\).
+For \(u\in S_j\), the diameter bound gives
+\(\ell_j\leq|u-x|\leq|u-i|+R\).
+Thus
+\[
+ \dist(S,D_{\mathrm{def}})\geq(\ell-R)_+,
+ \qquad x_+=\max\{x,0\}.
+\]
+Every changed row difference has norm at most \(4g_+\) and annihilates \(I\).
+Duhamel's formula is
+\[
+ P_{G,t}-P_{\mathrm{cut},t}
+ =\int_0^t P_{\mathrm{cut},t-s}
+       \sum_{i\in D_{\mathrm{def}}}
+       (\cD_{G,i}-\cD_{\mathrm{cut},i})P_{G,s}\,ds.
+\]
+Complete contractivity, \eqref{loc:eq:influence}, and \eqref{loc:eq:spatial-sum} bound its value on \(X\) by
+\[
+ C_{\mathrm{def}}|S|t
+ e^{vt-\dist(S,D_{\mathrm{def}})/2}\norm X
+ \leq C_{\mathrm{loc}}|S|t e^{vt-\ell/2}\norm X.
+\]
+If no interaction is deleted, the difference is zero.
+
+The adjoint of the marginal channel difference sends an \(S\)-observable \(Y\) to
+\((P_{G,t}-P_{\mathrm{cut},t})(Y\otimes I_{G\setminus S})\).
+Trace/operator-norm duality at every finite reference amplification identifies its diamond norm with the supremum of these observable norms.
+Tracing out the exterior in \eqref{loc:eq:exact-cut} removes its trace-preserving factor and proves \eqref{loc:eq:many-cut-channel}.
+This identity acts on the full joint input marginal, so the argument imposes no separability assumption.
+\end{proof}
+
+\smallskip\noindent\textit{Reversibility and modular covariance.} \label{sec:reversibility}
+
+Fix an inherited set \(G\) and write
+\(H=H_G\), \(\sigma=\sigma^G\), and \(\cD=\cD_G\).
+The jumps below are those of \(G\).
+For \(V=S_{i,a}(\nu)\), Lemma~\ref{loc:lem:locality}\textup{(i)} and the lowering convention give
+\[
+ V^*=S_{i,a}(-\nu),\qquad
+ [H,V]=-\nu V,\qquad
+ \sigma V\sigma^{-1}=e^{\beta\nu}V.
+\]
+Also \(V^*V\) commutes with \(\sigma\).
+The GNS adjoint of \(Y\mapsto V^*YV\) is
+\(Y\mapsto e^{-\beta\nu}VYV^*\).
+The rate relation in \eqref{eq:bath-rates} pairs this adjoint with the gain at \(-\nu\).
+Left and right multiplication by \(V^*V\) are GNS self-adjoint.
+Thus each row, and their sum \(\cD\), is GNS self-adjoint.
+Since each row annihilates \(I\), each row fixes \(\sigma\) in the Schr\"odinger picture.
+
+Each dissipator commutes with \(Y\mapsto\sigma^zY\sigma^{-z}\): the modular factors of \(V\) and \(V^*\) cancel.
+In particular,
+\[
+ \mathcal S(Y)=\sigma^{1/4}Y\sigma^{-1/4}
+\]
+commutes with \(\cD\), and
+\[
+ \norm{\mathcal S(Y)}_{\mathrm{GNS},\sigma}^2
+ =\Tr(Y^*\sigma^{1/2}Y\sigma^{1/2})
+ =\norm{Y}_{\mathrm{KMS},\sigma}^2.
+\]
+This KMS-to-GNS isometry transfers self-adjointness to the KMS space.
+Its inverse is the GNS-to-KMS isometry.
+
+Expanding the Lindblad product identity gives
+\[
+ \cD(Z^*Z)-\cD(Z^*)Z-Z^*\cD(Z)
+ =\sum_{i,a,\nu}\gamma_{i,a}(\nu)
+     [S_{i,a}(\nu),Z]^*[S_{i,a}(\nu),Z].
+\]
+Taking its stationary trace yields
+\begin{equation}\label{ret:eq:gns-product}
+ \mathcal E_{\mathrm{GNS},\sigma}^{\cD}(Z)
+ =\frac12\sum_{i,a,\nu}\gamma_{i,a}(\nu)
+       \norm{[S_{i,a}(\nu),Z]}_{\mathrm{GNS},\sigma}^2.
+\end{equation}
+The identity
+\[
+ [V,\mathcal S(Y)]
+   =e^{-\beta\nu/4}\mathcal S([V,Y])
+\]
+then gives
+\begin{equation}\label{ret:eq:kms-product}
+ \mathcal E_{\mathrm{KMS},\sigma}^{\cD}(Y)
+ =\frac12\sum_{i,a,\nu}\gamma_{i,a}(\nu)e^{-\beta\nu/2}
+       \norm{[S_{i,a}(\nu),Y]}_{\mathrm{KMS},\sigma}^2.
+\end{equation}
+The Dirichlet forms here are the negatives of the real parts of the corresponding generator pairings.
+Their nonnegativity proves nonpositivity of the generator.
+The same identities hold after tensoring any idle reference.
+
+Conjugation by \(e^{isH}\) multiplies a Bohr operator \(V\) by
+\(e^{-is\nu}\). The phases cancel in \(V^*YV\), and \(V^*V\)
+commutes with \(H\). Thus conjugation commutes with the generator
+row by row, giving \([\cD,\ad_H]=0\).
+The map \(\ad_H\) is KMS self-adjoint, as follows by expanding in energy matrix units.
+Consequently the dissipative and modular spectral decompositions commute.
+
+\subsection{Simultaneous tests on separated intervals}
+Write \(\Aff(\rho,\sigma)=\Tr\sqrt\rho\sqrt\sigma\).
+For a physical region \(U\), define
+\begin{equation}\label{eq:actual-capacity}
+\begin{aligned}
+h_{U,N}(s)
+ &=\max_\rho
+ D\bigl((P_{N,s*}\rho)_U\Vert\sigma_{N,U}\bigr),\\
+\ell_{U,N}(s)
+ &=\max_\rho
+ \left\{1-\Aff((P_{N,s*}\rho)_U,\sigma_{N,U})\right\}.
+\end{aligned}
+\end{equation}
+Both maxima range over all full-chain physical states and exist by compactness and continuity at faithful comparators.
+
+\begin{prop}[Product affinity of separated outputs]\label{cap:prop:threshold}
+Fix $c_+>0$, $K_{\rm size}>0$, and $p\ge0$.
+For all sufficiently large $N$ and $0\le t\le c_+\log N$, let
+$C_1,\ldots,C_m$ be nonempty connected probes of size at most
+$K_{\rm size}(\log N)^p$ and at pairwise distance at least
+$\lceil(\log N)^2\rceil$. Then
+\begin{equation}\label{cap:eq:separated-affinity}
+ 1-d_N(t)\le\prod_j(1-\ell_{C_j,N}(t))+2N^{-8}
+ \le\exp\!\left[-\sum_j\ell_{C_j,N}(t)\right]+2N^{-8}.
+\end{equation}
+In particular, if $d_N(t)\le1-\eta$ and $2N^{-8}\le\eta/2$, then
+\begin{equation}\label{cap:eq:threshold-budget}
+ \sum_j\ell_{C_j,N}(t)\le\log(2/\eta).
+\end{equation}
+\end{prop}
+\begin{proof}
+Use the locality constants $C_{\rm loc},v$ from \eqref{loc:eq:locality-constants}.
+If $m=1$, the result follows from partial-trace contraction and
+$1-\Aff(\omega,\sigma)\le\|\omega-\sigma\|_1/2$ by the
+Powers--St{\o}rmer inequality~\cite{PS70}.
+For $m\ge2$, choose \(K_{\rm sim}\) with
+\(K_{\rm sim}/2>vc_++12\), and put
+\[
+ R_N=\lceil K_{\rm sim}\log N\rceil,\qquad
+ g_N=\lceil(\log N)^2\rceil,\qquad
+ V_j=C_j^{[R_N]},\qquad S=\bigcup_jC_j.
+\]
+For sufficiently large \(N\), the patches are proper
+polylogarithmic intervals.
+The inequality \(g_N\geq2R_N+R+2\) makes them disjoint and separated
+by more than \(R\), with a nonempty exterior.
+Each core has depth at least \(R_N\) in its patch, also at a clipped
+physical endpoint.
+Set \(M_{j,t}=\Tr_{V_j\setminus C_j}P_{V_j,t*}\).
+
+Independently choose full-chain inputs \(\rho^{(j)}\), and write
+\(\omega_j=(P_{N,t*}\rho^{(j)})_{C_j}\) and
+\(\widehat\omega_j=M_{j,t}(\rho^{(j)}_{V_j})\).
+The one-region comparison bounds
+\(\sum_j\frac12\norm{\omega_j-\widehat\omega_j}_1\)
+by \(C_{\rm loc}|S|t e^{vt-R_N/2}/2\).
+Prepare the legal physical state
+\[
+ \widehat\rho
+ =\left(\bigotimes_j\rho^{(j)}_{V_j}\right)\otimes\omega_{\rm ext}.
+\]
+The simultaneous cut comparison has the same half-trace error.
+Tensor telescoping therefore gives
+\[
+ \frac12\norm{(P_{N,t*}\widehat\rho)_S-\bigotimes_j\omega_j}_1
+ \leq e_{\rm dyn}
+ :=\min\{1,C_{\rm loc}|S|t e^{vt-R_N/2}\}
+ \leq N^{-8}
+\]
+for sufficiently large \(N\), since \(|S|\leq N\) and \(t\leq c_+\log N\).
+Each patch retains its internal entanglement.
+The independently optimized full-chain inputs need agree nowhere
+outside their respective patches.
+
+Put \(\delta_N=K_{\rm rel}e^{-c_{\rm rel}g_N}\) and
+\(p_0=(1-\delta_N)^{m-1}\).
+The true Gibbs marginal satisfies
+\(\sigma_{N,S}\geq p_0\bigotimes_j\sigma_{N,C_j}\)
+by \eqref{loc:eq:many-core-order}.
+For \(m\geq2\), its positive remainder has mass \(1-p_0\), so
+\[
+ \frac12\norm{\sigma_{N,S}-\bigotimes_j\sigma_{N,C_j}}_1
+ \leq1-p_0\leq(m-1)\delta_N\leq N^{-8}.
+\]
+
+By partial-trace contraction and the two comparison errors,
+\[
+ 1-d_N(t)
+ \le 1-\tfrac12\left\|\bigotimes_j\omega_j
+          -\bigotimes_j\sigma_{N,C_j}\right\|_1+2N^{-8}
+ \le\prod_j\Aff(\omega_j,\sigma_{N,C_j})+2N^{-8}.
+\]
+Choose each $\rho^{(j)}$ to maximize its own affinity loss and
+use $1-x\le e^{-x}$.
+\end{proof}
+
+\subsection{Persistence of onsite observables}
+
+\begin{proof}[Proof of Proposition~\ref{prop:persistence}]
+
+Choose \(a(i)\in\{1,\ldots,d^2-1\}\), and set
+\[
+ m_i=\Tr(\sigma_NU_{i,a(i)}),\qquad
+ X_i=\frac{U_{i,a(i)}-m_iI}{2\sqrt d},\qquad
+ v_0=\frac{e^{-2\beta J_0}}{4d}.
+\]
+These observables are centered and Hermitian.
+Since \(\norm{U_{i,a(i)}}\leq\sqrt d\) and \(|m_i|\leq\sqrt d\), they are contractions.
+
+For \(U=\{i\}\), the deletion state in \eqref{eq:gibbs-deletion}
+is tracial on \(i\).
+The basis normalization gives
+\(\Tr_iU_{i,a(i)}=0\), \(\Tr_iU_{i,a(i)}^2=d\), and
+\(\Tr_iX_i^2=(1+m_i^2)/4\).
+The form comparison \eqref{eq:kms-full-order} therefore yields
+\[
+ v_i:=\norm{X_i}_{\mathrm{KMS},\sigma_N}^2
+ \geq e^{-2\beta J_0}\frac{\Tr_iX_i^2}{d}\geq v_0.
+\]
+Only the \(2R+1\) rows centered within distance \(R\) of \(i\) can act on \(X_i\).
+Lemma~\ref{loc:lem:locality}\textup{(i)} and KMS Cauchy--Schwarz consequently give
+\[
+ \norm{\cD_NX_i}\leq C_{\mathrm{act}}:=2g_+(2R+1),
+ \qquad
+ 0\leq E_i:=-\langle X_i,\cD_NX_i\rangle_{\mathrm{KMS},\sigma_N}
+ \leq C_{\mathrm{act}}.
+\]
+Here nonnegativity follows from Section~\ref{sec:reversibility}.
+
+Spectral Jensen in the nonnegative KMS spectral measure of
+\(-\cD_N\), whose mass is \(v_i\) and first moment is \(E_i\), gives
+\[
+ \langle X_i,P_{N,w}X_i\rangle_{\mathrm{KMS},\sigma_N}
+ \geq v_ie^{-E_iw/v_i}
+ \geq v_0e^{-C_{\mathrm{act}}w/v_0},
+ \qquad w\geq0.
+\]
+Since \(C_{\mathrm{act}}/v_0=1/(4c_\star)\), KMS Cauchy--Schwarz and \eqref{eq:kms-norm-upper} imply
+\[
+ \norm{P_{N,w}X_i}
+ \geq\langle X_i,P_{N,w}X_i\rangle_{\mathrm{KMS},\sigma_N}
+ \geq v_0e^{-w/(4c_\star)}.
+\]
+We used \(\norm{X_i}_{\mathrm{KMS},\sigma_N}\leq1\) and preservation of Hermiticity.
+At $t=c_\star\log N$ this is $v_0N^{-1/4}$. An extremal
+eigenstate of $P_{N,t}X_i$ therefore gives an output whose
+one-site trace-norm difference from $\sigma_{N,\{i\}}$ is at
+least $v_0N^{-1/4}$.
+
+For any two states $\xi,\theta$, the square-root factorization
+$\xi-\theta=(\sqrt\xi-\sqrt\theta)\sqrt\xi+\sqrt\theta(\sqrt\xi-\sqrt\theta)$
+and Hilbert--Schmidt Cauchy--Schwarz give
+\[
+ \|\xi-\theta\|_1^2\le8[1-\Aff(\xi,\theta)].
+\]
+
+Hence $\ell_{\{i\},N}(t)\ge v_0^2/(8\sqrt N)$.
+For $\ell=\lceil(\log N)^2\rceil$, a maximal set of sites with
+pairwise distance at least $\ell$ has at least $N/(2\ell+1)$ sites.
+Applying \eqref{cap:eq:separated-affinity} gives
+\[
+ 1-d_N(t)\le\exp\!\left[-\frac{v_0^2\sqrt N}{8(2\ell+1)}\right]+2N^{-8}.
+\]
+This implies \eqref{eq:main-strong-lower}.
+\end{proof}
+
+\begin{cor}[Logarithmic mixing time]\label{cor:mixing-scale}
+For each fixed $0<\epsilon<1$, $t_N(\epsilon)\ge c_\star\log N$ for sufficiently large $N$, and $t_N(\epsilon)=\Theta(\log N)$.
+\end{cor}
+\begin{proof}
+By \eqref{eq:main-strong-lower}, $d_N(c_\star\log N)>\epsilon$ for every
+fixed $\epsilon<1$ and all sufficiently large $N$. Monotonicity gives the mixing lower bound. The upper bound follows from \eqref{eq:known-mixing-upper}.
+\end{proof}
+
+\section{Entropy on a single interval}
+\label{sec:lower-window}
+Fix $0<c_-\le c_+<\infty$, $c_-\log N\le t\le c_+\log N$ and $d_N(t)\le1-\eta$, with $0<\eta<1$.
+For separated probes, \eqref{cap:eq:separated-affinity} gives
+$\sum_j\ell_{D_j,N}(t)\le\log(2/\eta)$ for large $N$.
+We bound the entropy of each smaller core at $u\in[t-2,t]$ by the corresponding loss at $t$.
+\subsection{Relaxation on a single interval}\label{sec:block-return}
+
+On an isolated interval $G$, write $\sigma=\sigma^G$,
+$\rho_w=P_{G,w*}\xi$, and $Y_w=\Gamma_\sigma^{-1}(\rho_w-\sigma)$.
+Use $\|\cdot\|_\sigma$ for the KMS norm. The order-two sandwiched
+R\'enyi bound \cite[Theorems~5 and~7]{MDSFT13} and $\Tr(\sigma Y_w)=0$ give
+\[
+ D(\rho_w\Vert\sigma)
+ \le\log\|\sigma^{-1/4}\rho_w\sigma^{-1/4}\|_2^2
+ =\log(1+\|Y_w\|_\sigma^2)\le\|Y_w\|_\sigma^2.
+\]
+By reversibility, $Y_w=P_{G,w}Y_0$. A mode of decay rate $\mu$ has
+amplitude at $u$ equal to $e^{\mu(t-u)}$ times its amplitude at $t$.
+For $\mu\le\lambda$ this costs a bounded factor when $t-u\le2$.
+For $\mu>\lambda$ we can instead evolve forward from an earlier time
+$s$. Orthogonality of the two spectral subspaces gives, for $0\le s\le u\le t$,
+\begin{equation}\label{eq:block-two-times}
+ D(\rho_u\Vert\sigma)\le
+ e^{2\lambda(t-u)}\|\Pi_{\le\lambda}Y_t\|_\sigma^2
+ +e^{-2\lambda(u-s)}\|Y_s\|_\sigma^2 ,
+\end{equation}
+where $\Pi_{\le\lambda}$ is the spectral projection of $-\cD_G$
+onto $[0,\lambda]$.
+
+Write $b_G(s)=\max_\xi\|\Gamma_\sigma^{-1}(P_{G,s*}\xi-\sigma)\|_\sigma^2$.
+The two terms in \eqref{eq:block-two-times} have different roles.
+The fast modes cost at most $e^{-2\lambda(u-s)}b_G(s)$.
+For the slow modes we need a quantity visible to a measurement at $t$.
+Use the symmetric logarithmic derivative (SLD) quadratic form
+\[
+ \mathcal J_\sigma(X)=(\sigma X+X\sigma)/2,\qquad
+ Q_{\rm SLD}(A\mid\sigma)=\Tr(A^*\mathcal J_\sigma^{-1}A).
+\]
+In an energy eigenbasis, $\mathcal J_\sigma^{-1}\Gamma_\sigma$ has
+multiplier $2\sqrt{p_mp_n}/(p_m+p_n)$, with $p_m=e^{-\beta E_m}/\Tr e^{-\beta H_G}$.
+\begin{equation}\label{ret:eq:sld-multiplier}
+ \cF_\sigma:=\mathcal J_\sigma^{-1}\Gamma_\sigma=\sech(\beta\ad_{H_G}/2),
+ \qquad Q_{\rm SLD}(\Gamma_\sigma Y\mid\sigma)=\langle Y,\cF_\sigma Y\rangle_{\mathrm{KMS},\sigma} .
+\end{equation}
+On a joint mode of $-\cD_G$ and $\ad_{H_G}$ of rates $\mu$ and $\nu$,
+respectively, we show below that $|\nu|\le C_{\rm mod}\mu$. For
+$\mu\le\lambda$ the multiplier is therefore bounded below by
+$1/\cosh(\beta C_{\rm mod}\lambda/2)$. All other contributions to
+$Q_{\rm SLD}$ are nonnegative. Substitution in \eqref{eq:block-two-times}
+gives the single-interval comparison, for $0\le t-u\le2$ and $0\le s\le u$,
+\begin{equation}\label{eq:block-score}
+ D(\rho_u\Vert\sigma)\le K_\lambda Q_{\rm SLD}(\rho_t-\sigma\mid\sigma)
+       +e^{-2\lambda(u-s)}b_G(s),\qquad
+ K_\lambda=e^{4\lambda}\cosh(\beta C_{\rm mod}\lambda/2).
+\end{equation}
+
+The same $b_G(s)$ controls the conversion of the score into affinity
+loss. For a second state $\zeta$, write $Y_w^\zeta$ for its centered
+relative density at time $w$. KMS symmetry gives
+$\Tr(\zeta Y_{2s}^\xi)=\langle Y_s^\zeta,Y_s^\xi\rangle_\sigma$.
+Taking the supremum over $\zeta$ and using unital positivity at later
+times shows $\|Y_t^\xi\|\le b_G(s)$ for $t\ge2s$. In particular, if
+$b_G(s)\le1/4$, then $\rho_t\le5\sigma/4$, also after partial trace.
+For any such pair and any Hermitian $F$, factor
+$\rho-\sigma=(\sqrt\rho-\sqrt\sigma)\sqrt\rho+\sqrt\sigma(\sqrt\rho-\sqrt\sigma)$.
+Hilbert--Schmidt Cauchy--Schwarz gives
+\[
+ |\Tr((\rho-\sigma)F)|\le
+ \sqrt{2(1-\Aff(\rho,\sigma))}(1+\sqrt{5/4})\sqrt{\Tr(\sigma F^2)}.
+\]
+The squared dual norm on the left is $Q_{\rm SLD}$, by maximizing over
+$F$ with $\Tr(\sigma F^2)=1$. Since $2(1+\sqrt{5/4})^2\le10$,
+\begin{equation}\label{cap:eq:sld-affinity}
+ Q_{\rm SLD}(\rho-\sigma\mid\sigma)\le10[1-\Aff(\rho,\sigma)].
+\end{equation}
+Combining the last two estimates, whenever $2s\le t$ and $b_G(s)\le1/4$,
+\[
+ D(\rho_u\Vert\sigma)\le 10K_\lambda[1-\Aff(\rho_t,\sigma)]
+                         +\tfrac14 e^{-2\lambda(u-s)}.
+\]
+For a polylogarithmic block it remains to reach $b_G(s)\le1/4$ early
+enough for the last term to decay. We retain \eqref{eq:block-score}
+as well, since its quadratic form will locate the test on a smaller region.
+
+\smallskip\noindent\textit{Modular frequencies of the slow modes.}
+Put $H=H_G$, $\cD=\cD_G$, $b_0=2R+1$, $m_*=d^{2b_0}$, and
+$Q_{p,\omega}(Y)=\sum_{i,a}\|[S_{i,a},Y]\|_{p,\omega}^2$ for the
+GNS and KMS metrics. Here $\omega=\sigma$ or
+$\omega_{\mathsf R}\otimes\sigma$ with a finite faithful reference.
+Write $\mathsf S_i(Y)=\sum_a[S_{i,a},Y]^*[S_{i,a},Y]$.
+Each $S_{i,a}$ is the sum of at most $m_*$ Bohr components with
+$|\nu|\le2J_0$. Cauchy--Schwarz and the two Dirichlet identities
+\eqref{ret:eq:gns-product} and \eqref{ret:eq:kms-product} yield
+\begin{equation}\label{ret:eq:bohr-reconstruction}
+ \begin{aligned}
+ Q_{\mathrm{GNS},\omega}(Y)
+ &\leq\frac{2m_*}{g_-}
+       \mathcal E_{\mathrm{GNS},\omega}^{\cD_G}(Y),\\
+ Q_{\mathrm{KMS},\omega}(Y)
+ &\leq\frac{2m_*e^{\beta J_0}}{g_-}
+       \mathcal E_{\mathrm{KMS},\omega}^{\cD_G}(Y).
+ \end{aligned}
+\end{equation}
+For a physical set $U$, $E_UY=d^{-|U|}I_U\otimes\Tr_UY$ acts trivially
+on $U$. Delete all interactions meeting $U$ and denote the resulting
+comparator by $\omega_0$. It is tracial on $U$. The $E_i$ there are
+commuting orthogonal projections in either metric, and completeness
+of the onsite basis gives $\sum_a\|[S_{i,a},Y]\|_{p,\omega_0}^2
+=2\|Y-E_iY\|_{p,\omega_0}^2$. By $I-\prod_{i\in U}E_i\le\sum_{i\in U}(I-E_i)$,
+\begin{equation}\label{ret:eq:tracial-projection}
+ \|Y-E_UY\|_{p,\omega_0}^2
+ \le\tfrac12\sum_{i\in U,a}\|[S_{i,a},Y]\|_{p,\omega_0}^2.
+\end{equation}
+By \eqref{eq:gibbs-deletion} and \eqref{eq:kms-full-order}, changing
+between these two squared norms costs at most $e^{2\beta |U|J_0}$
+in either direction (for GNS use the Gibbs order directly).
+For $X=\Phi_U$, $|\ad_X|^{1/2}$ kills $E_UY$. It is the same
+absolute-frequency multiplier for both comparators, since $X$
+commutes with both. Its squared operator norm in the deletion metric
+is at most $2\|X\|$. Comparing norms on each side of
+\eqref{ret:eq:tracial-projection} gives
+\[
+ \langle Y,|\ad_{\Phi_U}|Y\rangle_\sigma
+ \le e^{4\beta |U|J_0}\|\Phi_U\|\sum_{i\in U,a}\|[S_{i,a},Y]\|_\sigma^2 .
+\]
+The maps $\ad_{\Phi_U}$ commute. Summing in their joint eigenbasis,
+using the incident budget and then \eqref{ret:eq:bohr-reconstruction}, gives
+\begin{equation}\label{ret:eq:modular-domination}
+ \langle Y,|\ad_H|Y\rangle_{\mathrm{KMS},\sigma}
+ \leq C_{\mathrm{mod}}\mathcal E_{\mathrm{KMS},\sigma}^{\cD}(Y),
+ \qquad
+ C_{\mathrm{mod}}
+ =\frac{2m_*J_0e^{\beta J_0+4\beta b_0J_0}}{g_-}.
+\end{equation}
+Evaluation on a joint mode gives the frequency bound used in
+\eqref{eq:block-score}, including $C_{\rm mod}=0$ if $J_0=0$.
+
+\smallskip\noindent\textit{The time needed to bound \(b_G(s)\).}
+We need $s=o(\log N)$ when $n=|G|=O((\log N)^4)$.
+A gap estimate alone starts with $b_G(0)\ge\lambda_{\min}(\sigma)^{-1}-1$,
+by taking a least-weight eigenstate. Instead we bound the logarithm
+of the second moment by its dissipation. The local step concerns the
+entropy lost upon erasing a window,
+\begin{equation}\label{eq:literal-deficit}
+ \Delta_U(\rho\mid\omega)
+ =D(\rho\Vert\omega)-D(\Tr_U\rho\Vert\Tr_U\omega),
+ \qquad \Delta_i=\Delta_{\{i\}}.
+\end{equation}
+For \(\omega=\omega_{\mathsf R}\otimes\sigma\), write
+\(\Delta_U(\rho)=\Delta_U(\rho\mid\omega)\).
+The term \(D(\rho_{\mathsf R}\Vert\omega_{\mathsf R})\) cancels,
+so this deficit is independent of the faithful reference comparator.
+One may take \(\omega_{\mathsf R}=\rho_{\mathsf R}\) on its support.
+Here $\sigma_U$ always denotes the true Gibbs marginal. We use
+$S(\xi)=-\Tr\xi\log\xi$ and $S(A\mid B)_\xi=S(\xi_{AB})-S(\xi_B)$,
+with reference marginals restricted to their supports.
+Write $\cV_J$ for the matrices acting trivially on $J$, with arbitrary
+coefficients on the complement and the reference. The next estimate
+is used on windows of fixed length. We keep the reference in this local
+calculation so it also applies to the joint inputs below.
+
+\begin{prop}[Buffered amplitude entropy]\label{ent:prop:amplitude}
+Let \(\omega=\omega_{\mathsf R}\otimes\sigma\), with \(\omega_{\mathsf R}\) faithful, and let \(X\) be any complex matrix satisfying
+\[
+ \Tr(\omega X^*X)=1,\qquad \rho=X\omega X^*.
+\]
+For a nonempty connected interval \(I\), put
+\[
+ W=I^{[R]},\qquad J=I^{[2R]},
+ \qquad
+ v=\inf_{Y\in\cV_J}\Tr\bigl(\omega(X-Y)^*(X-Y)\bigr).
+\]
+Then, for \(0<\delta<1\),
+\begin{equation}
+ \Delta_I(\rho)
+ \leq e^{4\beta RJ_0}
+ \left\{
+ \left[
+  4+(6\log d+4\beta J_0)(|I|+2R)
+    +2\log(1/\delta)
+ \right]v+2\delta
+ \right\}.
+ \label{ent:eq:buffered-amplitude}
+\end{equation}
+The estimate permits singular generated states and has no dependence on reference spectra or dimension, volume, or the exterior Hamiltonian.
+Its constants persist under interaction deletion and interval restriction.
+\end{prop}
+
+\begin{proof}
+Write $V_I=\sum_{X:X\cap I\ne\varnothing}\Phi_X$ and
+$T_I=\Tr_I e^{-\beta V_I}$. Factoring out the commuting exterior
+Gibbs weight before taking the partial trace gives
+\begin{equation}\label{ent:eq:conditional-logarithm}
+ Z_I=\log\sigma-I_I\otimes\log\sigma_{I^c}
+ =-\beta V_I-I_I\otimes\log T_I .
+\end{equation}
+This operator is supported on $I^{[R]}$ and is unchanged by deleting
+interactions disjoint from $I$. Reference identities are implicit.
+Extend the deficit to positive pairs on their supports. The scalar
+logarithms cancel, giving
+\begin{equation}\label{ent:eq:independent-scaling}
+ \Delta_U(c\rho\mid d\omega)=c\,\Delta_U(\rho\mid\omega),
+ \qquad c,d>0.
+\end{equation}
+In particular $f(\eta)=(\Tr\eta)\Delta_I(\eta/\Tr\eta)$ equals
+$\Tr(\eta\log\eta)-\Tr(\eta_{I^c}\log\eta_{I^c})-\Tr(\eta Z_I)$,
+with $f(0)=0$. For an invertible outside filter $K$ commuting with
+$Z_I$ we have
+\begin{equation}\label{ent:eq:outside-filter}
+ f(K\eta K^*)\leq\|K\|^2f(\eta),\qquad
+ f(\eta)\leq\|K^{-1}\|^2f(K\eta K^*).
+\end{equation}
+Indeed, scale $K$ to a contraction and let $L=(I-K^*K)^{1/2}$.
+For the flagged outside instrument $(K,L)$, data processing against
+$I_I/d^{|I|}\otimes\eta_{I^c}$ gives the conditional entropy inequality
+$f(K\eta K^*)+f(L\eta L^*)\le f(\eta)$, since
+$K^*Z_IK+L^*Z_IL=Z_I$. Each branch is nonnegative by data processing
+\cite[Theorem~\(1'\)]{MR17}. Restore the scale and apply the first
+inequality to $K^{-1}$ for the second.
+
+We next give the product-comparator estimate used on the collar.
+Let \(n=\dim A\geq2\), let \(\omega_A,\omega_B\) be faithful, and let
+\(\rho=X(\omega_A\otimes\omega_B)X^*\) with unit GNS norm.
+Denote by \(z\) the squared distance of \(X\) from the outside-\(A\)
+algebra. Then
+\begin{equation}\label{ent:eq:product-amplitude}
+ D(\rho\Vert\omega_A\otimes\rho_B)
+ \leq
+ [4+2\log\lambda_{\min}(\omega_A)^{-1}
+       +4\log n+2\log(1/\delta)]z+2\delta.
+\end{equation}
+To see this, vectorize \(X(\omega_A\otimes\omega_B)^{1/2}\) as a unit
+vector on \(AA'BB'\).
+The outside-amplitude subspace is
+\(\ket{\sqrt{\omega_A}}_{AA'}\otimes\cH_{BB'}\), with projection
+mass \(1-z\). Write \(h_2(x)=-x\log x-(1-x)\log(1-x)\), with
+\(0\log0=0\).
+Pinching the \(AA'\)-marginal between this line and its complement is
+an average of two unitary conjugations, so entropy concavity gives
+\(S(\rho_{AA'})\leq h_2(z)+z\log(n^2-1)\).
+Purity and monotonicity of mutual information under partial trace \cite{LR73} yield
+\[
+ I(A:B)_\rho\leq2S(\rho_{AA'})
+ \leq2h_2(z)+2z\log(n^2-1).
+\]
+For $z<1$ the normalized projected vector has $A$-marginal $\omega_A$
+and overlap $\sqrt{1-z}$ with the original vector. Hence
+$1-z\le F^2\le\Aff(\rho_A,\omega_A)$, where the first inequality
+is Uhlmann's theorem \cite{Uhl76}. For the second, take a polar unitary
+$U$ attaining $F=\|\sqrt{\rho_A}\sqrt{\omega_A}\|_1$ and apply
+Hilbert--Schmidt Cauchy--Schwarz to obtain
+$F^2\le\Aff(\rho_A,\omega_A)\Tr(\sqrt{\rho_A}U^*\sqrt{\omega_A}U)
+\le\Aff(\rho_A,\omega_A)$. The conclusion also holds for $z=1$.
+With $M=\lambda_{\min}(\omega_A)^{-1}$,
+$x\log x-x+1\le(2+\log M)(\sqrt x-1)^2$ on $[0,M]$
+(set $x=y^2$ and bound the second derivative by $4+2\log M$).
+Apply this in the eigenvalue-overlap expansion of the two states to
+obtain $D(\rho_A\Vert\omega_A)\le2(2+\log M)z$. Add the mutual
+information bound above and use
+$h_2(z)\le z\log(1/\delta)+\log(1+\delta)$ to get
+\eqref{ent:eq:product-amplitude}.
+
+Finally cut the interactions crossing \(W:W^c\), where
+\(W=I^{[R]}\) and \(J=I^{[2R]}\).
+Their sum \(V_{\mathrm{cut}}\) is supported on \(J\), disjoint from
+\(I\), and has norm at most \(2RJ_0\), since each crossing support
+meets an inner endpoint strip of \(W\).
+It is zero when \(W=G\).
+The cut Gibbs state is
+\(\sigma_1=\sigma^W\otimes\sigma^{W^c}\).
+Equation \eqref{ent:eq:conditional-logarithm} is unchanged.
+Moreover, tracing
+\([V_{\mathrm{cut}},e^{-\beta V_I}]=0\) over \(I\)
+gives \([V_{\mathrm{cut}},T_I]=0\).
+With $K=\sigma_1^{1/2}\sigma^{-1/2}$, commutativity gives
+$K=(Z/Z_1)^{1/2}e^{\beta V_{\rm cut}/2}$, where $Z$ and $Z_1$ are
+the full and cut partition functions. Thus $K$ acts outside $I$, is
+supported on $J$, and commutes with $Z_I$. The partition functions
+cancel in
+\begin{equation}\label{ent:eq:cut-filter}
+ K\sigma K=\sigma_1,\qquad
+ \|K\|^2\|K^{-1}\|^2=e^{\beta(\lambda_{\max}(V_{\rm cut})-\lambda_{\min}(V_{\rm cut}))}.
+\end{equation}
+Since $\|V_{\rm cut}\|\le 2RJ_0$, this gives
+
+\[
+ \|K\|^2\|K^{-1}\|^2\leq e^{4\beta RJ_0}.
+\]
+
+Set \(p=\Tr(K\rho K)>0\),
+\(\rho_1=K\rho K/p\),
+\(\omega_1=K\omega K=\omega_{\mathsf R}\otimes\sigma_1\), and
+\(X_1=KXK^{-1}/\sqrt p\).
+Then \(\rho_1=X_1\omega_1X_1^*\) and \(X_1\) has unit GNS norm.
+If \(Y_0\) is the complex GNS projection of \(X\) onto \(\cV_J\),
+then \(Y_0\) commutes with \(K\), and
+\[
+ (X_1-Y_0/\sqrt p)\omega_1^{1/2}
+ =p^{-1/2}K(X-Y_0)\omega^{1/2}.
+\]
+Since \(Y_0\) acts trivially on \(W\), the outside-\(W\) distance of
+\(X_1\) is at most \(\|K\|^2v/p\).
+Use \eqref{ent:eq:product-amplitude} on
+\(W:(\mathsf R\otimes W^c)\).
+The Gibbs floor gives
+\(\lambda_{\min}(\sigma^W)\geq d^{-|W|}e^{-2\beta|W|J_0}\);
+hence, with
+\(B_W=4+(6\log d+4\beta J_0)|W|+2\log(1/\delta)\),
+\[
+ \begin{aligned}
+ \Delta_I^H(\rho)
+ &\leq p\|K^{-1}\|^2\Delta_I^{H_{\mathrm{cut}}}(\rho_1)
+ \leq p\|K^{-1}\|^2\Delta_W^{H_{\mathrm{cut}}}(\rho_1)\\
+ &\leq p\|K^{-1}\|^2(B_W\|K\|^2v/p+2\delta)
+ \leq\|K\|^2\|K^{-1}\|^2(B_Wv+2\delta).
+ \end{aligned}
+\]
+Here \eqref{ent:eq:outside-filter} gives the first inequality,
+erased-set monotonicity gives the second, and \(p\leq\|K\|^2\)
+bounds the final additive term.
+The successful-branch mass cancels in the main term.
+Now \(|W|\leq|I|+2R\) and this condition-number bound give
+\eqref{ent:eq:buffered-amplitude}.
+\end{proof}
+
+For an inherited $n$-site interval $G$ put
+$F_G(\rho)=D(\rho\Vert\rho_{\mathsf R}\otimes\sigma^G)$.
+To sum the buffered estimate, take the fixed windows
+$W_j=\{j,\ldots,\min(n,j+L_{\rm st}-1)\}$.
+Proposition~G.1, (G.1), of \cite{GGW26}, with one site per group, gives
+
+\begin{equation}\label{ent:eq:fixed-cover}
+ F_G(\rho)
+ \leq C_{\mathrm{st}}\sum_{j=1}^n\Delta_{W_j}(\rho).
+\end{equation}
+Here $L_{\rm st},C_{\rm st}$ depend only on $\beta,d,R,J_0$.
+The estimate uses the true Gibbs marginals and holds for singular inputs
+and arbitrary finite references by the reference extension at the end of
+Appendix~G of \cite{GGW26}. Each site belongs to at most $L_{\rm st}$
+windows, including at a clipped endpoint.
+For each $W_j$, put $J_j=W_j^{[2R]}$ and $m=L_{\rm st}+4R$.
+Here $|J_j|\le m$ and each site belongs to at most $m$ such intervals.
+In the GNS metric the same deletion comparison as in
+\eqref{ret:eq:tracial-projection} gives directly
+\begin{equation}\label{ret:eq:regional-explicit}
+ \dist_{\rm GNS,\omega}(O,\cV_{J_j})^2
+ \le \|O-E_{J_j}O\|_{\rm GNS,\omega}^2
+ \le \tfrac12 e^{4\beta mJ_0}
+       \sum_{i\in J_j,a}\|[S_{i,a},O]\|_{\rm GNS,\omega}^2 .
+\end{equation}
+In \eqref{ent:eq:buffered-amplitude} take
+$\delta=[4n\max\{1,C_{\rm st}e^{4\beta RJ_0}\}]^{-1}$.
+The cover then contributes at most $1/2$ in additive errors, and
+each squared distance has coefficient $O(\log(n+2))$. Summing over
+the cover and applying \eqref{ret:eq:bohr-reconstruction} yields,
+for every $O$ with $\Tr(\omega O^*O)=1$ and $\rho=O\omega O^*$,
+\begin{equation}\label{ret:eq:amplitude}
+ D(\rho\Vert\rho_{\mathsf R}\otimes\sigma^G)
+ \leq A_n\mathcal E_{\mathrm{GNS},\omega}^{\cD_G}(O)+1,
+ \qquad A_n=C_A\log(n+2),
+\end{equation}
+Here $C_A$ depends only on the model and the fixed cover. In
+particular the bound uses the generated marginal $\rho_{\mathsf R}$
+and is uniform over finite references.
+
+For the physical state $\rho_w$ let $Z=I+Y_w$,
+$M=\|Z\|_\sigma^2=1+\|Y_w\|_\sigma^2$ and
+$O=\sigma^{1/4}Z\sigma^{-1/4}/\sqrt M$. The square root of
+$O\sigma O^*$ is $\sigma^{1/4}Z\sigma^{1/4}/\sqrt M$, so its
+affinity with $\sigma$ is $1/\sqrt M$. The entropy-affinity
+inequality $D\ge-2\log\Aff$ follows by Jensen in the eigenvalue-overlap
+expansion. Modular covariance identifies the GNS energy of $O$ with
+the KMS energy of $Z$ divided by $M$. Thus \eqref{ret:eq:amplitude}
+and $M'=-2\mathcal E_{\rm KMS,\sigma}^{\cD_G}(Z)$ give the scalar estimate
+\begin{equation}\label{eq:collision-decay}
+ (\log M)'\le-2(\log M-1)/A_n,\qquad
+ \log M(w)\le1+e^{-2w/A_n}\log M(0).
+\end{equation}
+Since $\xi\le I$, $M(0)=\Tr(\xi\,\Gamma_\sigma^{-1}\xi)
+\le\lambda_{\min}(\sigma)^{-1}$. Put $L=\max\{1,\log\lambda_{\min}(\sigma)^{-1}\}$.
+At $w=(A_n/2)\log L$ integration gives $M(w)\le e^2$.
+For a centered nonzero Hermitian eigenmode $X$ of rate $\mu$,
+apply Pinsker and \eqref{eq:ordinary-contraction}
+to the faithful state $\sigma+a\Gamma_\sigma X$ for sufficiently small
+$a\ne0$. Its trace distance to $\sigma$ decays exactly as $e^{-\mu t}$,
+so $2\mu\ge\alpha$. Since the generator preserves adjoints, this
+gives a KMS gap of at least $\alpha/2$ on the centered subspace.
+Consequently $M(w+v)-1\le(e^2-1)e^{-\alpha v}$. The Gibbs floor gives
+$L=O(n+1)$, so with $s_G=w+\alpha^{-1}\log(4(e^2-1))$ we have proved
+\begin{equation}\label{eq:physical-smoothing}
+ b_G(s_G)\le\tfrac14,\qquad s_G=O(\log^2(n+2)).
+\end{equation}
+
+We can now fix the error in \eqref{eq:block-score}. For any fixed
+$K_*>0$ and $|G|\le K_*(\log N)^4$, $2s_G\le t$ and
+$u-s_G\ge(c_-/2)\log N$ for all sufficiently large $N$, uniformly
+for $u\in[t-2,t]$ in the stated band. Taking $Q_0=72$ and
+$\lambda=(Q_0+2)/c_-$ gives
+\begin{equation}\label{cap:eq:whole-quadratic}
+ D(P_{G,u*}\omega\Vert\sigma^G)
+ \leq K_\lambda Q_{\rm SLD}(P_{G,t*}\omega-\sigma^G\mid\sigma^G)
+       +N^{-Q_0},\qquad
+ K_\lambda=e^{4\lambda}\cosh(\beta C_{\mathrm{mod}}\lambda/2).
+\end{equation}
+Both outputs use the same physical input $\omega$. The threshold
+controls a sum over separated probes. We next recover the quadratic
+score on a probe around the core.
+
+\subsection{Detecting earlier entropy on a larger interval}
+
+Given a core $C$ and an input realizing a large
+entropy on $C$ at $u$, we keep the input near $C$ and prepare the
+surrounding sites in equilibrium. We show that a measurement on an
+enlargement $D$ then detects the surviving modes at $t$. This is where
+it matters that the two maxima in \eqref{eq:actual-capacity} allow
+different inputs.
+
+For a connected interval $C$ with $1\le k=|C|\le4(\log N)^4$, let
+$D=C^{[\lceil K_{\rm en}(k+(\log N)^2)\rceil]}$ inside the current chain.
+\begin{prop}[Entropy on a core]\label{cap:prop:enlarged}
+Fix $0<c_-\le c_+<\infty$. There are model- and band-dependent constants
+$K_{\rm en},C_{\rm en}\ge1$ and $N_0$ such that for $N\ge N_0$,
+$c_-\log N\le t\le c_+\log N$ and $t-2\le u\le t$,
+\begin{equation}\label{cap:eq:enlarged}
+ h_{C,N}(u)\le C_{\rm en}\ell_{D,N}(t)+N^{-8}.
+\end{equation}
+The same statement holds on every translated inherited interval restriction.
+\end{prop}
+
+\begin{proof}
+Fix the proof exponent \(Q_0=72\).
+
+Use \(v\) from \eqref{loc:eq:locality-constants} and write
+\(a_{\rm loc}=1/2\). In this section \(C_{\rm loc}\) may be enlarged
+to dominate \(C_{\rm in}\) as well. Taking \(V=S^{[m]}\) in
+\eqref{loc:eq:input-localization} then bounds the error by
+\(C_{\rm loc}|S|e^{vt-a_{\rm loc}m}\norm X\).
+
+\noindent\textbf{Preparing and locating the later test.}
+We construct that input so that its later quadratic score is
+recaptured on the enlarged core.
+For large \(N\), \(u\geq(c_-/2)\log N\).
+Choose fixed constants \(K_0,K_1\) with
+\[
+ a_{\rm loc}K_0>vc_++Q_0+10,\qquad a_{\rm loc}K_1>B+1,
+\]
+and set
+\[
+ \begin{gathered}
+ m=\lceil K_0\log N\rceil,\qquad I=C^{[m]},\qquad
+ \ell=\lceil K_1(k+(\log N)^2)\rceil,\\
+ K_{\rm en}>K_1+K_0+2R+10,\qquad
+ D=C^{[\lceil K_{\rm en}(k+(\log N)^2)\rceil]},\qquad
+ V=D^{[\ell]},\qquad W=I^{[R+\ell]}.
+ \end{gathered}
+\]
+Then \(W^{[R]}\subset D\), and \(C,D\) have depth at least \(\ell\) in
+\(V\). Integer endpoint shifts are absorbed by increasing \(N_0\).
+The intervals have polylogarithmic size and are proper for large \(N\);
+clipping preserves their depths relative to existing exterior sites.
+
+Fix an arbitrary full-chain state \(\rho\), and prepare
+\(\omega_V=\rho_I\otimes\sigma^{V\setminus I}\).
+Distinct components of \(V\setminus I\) are separated by more than \(R\)
+for large \(N\), so their Gibbs state is a product.
+Put
+\[
+ H_0=H_I+H_{V\setminus I},\qquad
+ X_{\rm cross}=H_V-H_0,\qquad
+ A_I=(\sigma^I)^{-1/2}\rho_I(\sigma^I)^{-1/2}.
+\]
+The crossing terms are supported on \(I^{[R]}\), commute with \(H_0\),
+and satisfy \(\norm{X_{\rm cross}}\leq4(R+1)J_0\).
+For \(Z_V=\Tr e^{-\beta H_V}\) and \(Z_0=\Tr e^{-\beta H_0}\),
+direct multiplication gives
+\begin{equation}\label{cap:eq:prepared-density}
+ (\sigma^V)^{-1/2}\omega_V(\sigma^V)^{-1/2}
+ =\frac{Z_V}{Z_0}
+ e^{\beta X_{\rm cross}/2}(A_I\otimes I)e^{\beta X_{\rm cross}/2}.
+\end{equation}
+The two boundary factors stay on either side of \(A_I\), which may
+fail to commute with \(H_I\). The partition ratio is between
+\(e^{-\beta\norm{X_{\rm cross}}}\) and
+\(e^{\beta\norm{X_{\rm cross}}}\), and the Gibbs floor gives
+\(\norm{A_I}\leq e^{B\abs I}\).
+Consequently,
+\[
+ Y_0=(\sigma^V)^{-1/2}(\omega_V-\sigma^V)(\sigma^V)^{-1/2}
+\]
+is supported on \(I^{[R]}\), with
+\(\norm{Y_0}\leq C_1e^{B\abs I}\) for a fixed \(C_1\).
+
+Write \(\omega_{V,w}=P_{V,w*}\omega_V\).
+KMS selfadjointness gives
+\[
+ Y_t=(\sigma^V)^{-1/2}(\omega_{V,t}-\sigma^V)(\sigma^V)^{-1/2}
+     =P_{V,t}Y_0.
+\]
+Input localization in \(V\), with \(Z_W=\mathbb E_WY_t\), yields
+\[
+ \norm{Y_t-Z_W}
+ \leq C_2\abs{I^{[R]}}(1+t)e^{B\abs I+vt-a_{\rm loc}\ell}
+ \leq N^{-Q_0}.
+\]
+Here \(\abs I\leq k+2K_0\log N+2\).
+The coefficient of \(k\) is negative by the choice of \(K_1\), and the
+negative \((\log N)^2\) term absorbs the remaining logarithmic terms
+and polylogarithmic prefactors.
+We must still detect this quadratic form on $D$. We give the local
+comparison for the Gibbs state $\sigma$ of an inherited commuting Hamiltonian $H$ and a perturbation
+$\delta=\rho-\sigma=\Gamma_\sigma(Y)$. Suppose $Z$ is Hermitian and
+supported on $W$, $\|Y-Z\|\le e$, and $W^{[R]}\subseteq D$. Then
+
+\begin{equation}\label{cap:eq:recapture}
+ 0\leq
+ Q_{\rm SLD}(\delta\mid\sigma)
+ -Q_{\rm SLD}(\delta_D\mid\sigma_D)
+ \leq e^2.
+\end{equation}
+Integrating the derivative of \(e^{-s\sigma}Xe^{-s\sigma}\) gives
+\[
+ \mathcal J_\sigma^{-1}(X)
+   =2\int_0^\infty e^{-s\sigma}Xe^{-s\sigma}\,ds.
+\]
+The integral converges in norm. Hence
+\(\cF_\sigma(Y)=\int_0^\infty K_sYK_s^*\,ds\), where
+\(K_s=\sqrt2\,e^{-s\sigma}\sigma^{1/2}\). Each integrand is completely
+positive, and
+\[
+ \int_0^\infty K_sK_s^*\,ds
+   =2\int_0^\infty e^{-2s\sigma}\sigma\,ds=I.
+\]
+This proves complete positivity and unitality. Applying positivity to
+\(-\norm Y I\leq Y\leq\norm Y I\) proves the contraction for Hermitian \(Y\).
+
+By \eqref{ret:eq:sld-multiplier},
+\(\cF_\sigma=f(\ad_H)\), where \(H=H_G\) and
+\(f(x)=\sech(\beta x/2)\).
+
+Put \(K_W=\sum_{X:X\cap W\ne\varnothing}\Phi_X\) and
+\(H_{\rm out}=H-K_W\). Pairwise commutativity gives
+\([H_{\rm out},K_W]=0\), and disjoint support gives
+\([H_{\rm out},Z]=0\). Induction on \(n\) yields
+\((\ad_H)^nZ=(\ad_{K_W})^nZ\). Choose a polynomial agreeing with \(f\) on
+the finite union of the spectra of \(\ad_H\) and \(\ad_{K_W}\).
+It follows that
+\[
+ f(\ad_H)Z=f(\ad_{K_W})Z.
+\]
+Both \(K_W\) and \(Z\) are supported on \(W^{[R]}\), proving the
+support assertion.
+
+For the quadratic statement, set
+\(X=\mathcal J_\sigma^{-1}(\delta)=\cF_\sigma(Y)\) and
+\(X_D=\cF_\sigma(Z)\). The latter is \(D\)-supported, and
+\(\norm{X-X_D}\leq e\).
+For every Hermitian test observable \(F\), expansion of the square gives
+\begin{equation}\label{cap:eq:sld-variational}
+ 2\Tr(\delta F)-\Tr(\sigma F^2)
+   =\Tr(\sigma X^2)-\Tr\bigl(\sigma(F-X)^2\bigr).
+\end{equation}
+The unrestricted maximum is \(Q_{\rm SLD}(\delta\mid\sigma)\).
+Restricting \(F\) to \(D\)-supported observables gives exactly
+\(Q_{\rm SLD}(\delta_D\mid\sigma_D)\).
+The restricted maximum is at most the unrestricted one. Evaluating it
+at \(X_D\) bounds their difference by
+\(\Tr(\sigma(X_D-X)^2)\leq e^2\), which proves
+\eqref{cap:eq:recapture}.
+
+Apply \eqref{cap:eq:recapture} with $\sigma=\sigma^V$, $\rho=\omega_{V,t}$
+and $Z=Z_W$. Since $\|Y_t-Z_W\|\le N^{-Q_0}$, this gives
+
+\[
+ Q_{\rm SLD}(\omega_{V,t}-\sigma^V\mid\sigma^V)
+ \leq Q_{\rm SLD}((\omega_{V,t})_D-(\sigma^V)_D\mid(\sigma^V)_D)
+       +N^{-2Q_0}.
+\]
+
+Choose a fixed \(K_2\) with \(\abs V\leq K_2(\log N)^4\).
+For $G=V$, \eqref{eq:physical-smoothing} gives $t\ge2s_V$ for all
+sufficiently large $N$. The physical order bound following
+\eqref{eq:block-score} gives $\omega_{V,t}\le5\sigma^V/4$, including
+on the marginal $D$.
+
+Use the quadratic estimate \eqref{cap:eq:whole-quadratic} for these
+two outputs of the same preparation. After recapturing the SLD form
+in \(D\), use \eqref{cap:eq:sld-affinity} on the marginal. Together
+with partial-trace monotonicity, this gives
+\begin{align}
+ D((\omega_{V,u})_C\Vert(\sigma^V)_C)
+ &\leq D(\omega_{V,u}\Vert\sigma^V) \notag\\
+ &\leq K_\lambda
+ Q_{\rm SLD}(\omega_{V,t}-\sigma^V\mid\sigma^V)+N^{-Q_0} \notag\\
+ &\leq C_W[1-\Aff((\omega_{V,t})_D,(\sigma^V)_D)]
+       +C_3N^{-Q_0}.
+ \label{cap:eq:prepared-comparison}
+\end{align}
+Here \(C_W=10K_\lambda\). The return threshold is chosen after
+\(K_2\) is fixed.
+All marginal comparators in this display come from the isolated state
+\(\sigma^V\).
+
+\noindent\textbf{Passing to the chain marginals.}
+We compare the prepared outputs with actual outputs and replace the
+isolated comparators by true Gibbs marginals.
+Extend \(\omega_V\) by any exterior state to a full-chain state
+\(\widehat\rho\). Since \(\widehat\rho_I=\rho_I\), input localization
+gives, for every \(C\)-supported Hermitian contraction \(X\),
+\[
+ \abs{\Tr(\rho-\widehat\rho)P_{N,u}X}
+ \leq2C_{\rm loc}k(1+u)e^{vu-a_{\rm loc}m}
+ \leq C_4N^{-Q_0}.
+\]
+Trace duality bounds the corresponding actual \(C\)-output difference
+by \(C_4N^{-Q_0}\).
+The one-region cut comparison on \(C\) at \(u\) and on \(D\) at \(t\)
+also gives
+\[
+ \norm{(P_{N,u*}\widehat\rho)_C-(\omega_{V,u})_C}_1
+ +\norm{(P_{N,t*}\widehat\rho)_D-(\omega_{V,t})_D}_1
+ \leq C_5N^{-Q_0}.
+\]
+Their depths are at least \(\ell\); the decay
+\(e^{-a_{\rm loc}\ell}\) absorbs even the prefactor
+\(N^2(1+t)e^{vt}\).
+
+Increase \(N_0\) so that
+\[
+ \ell\geq\ell_{\rm sep},\qquad
+ 2K_{\rm rel}e^{-c_{\rm rel}\ell}\leq N^{-Q_0}.
+\]
+Put \(\delta_\ell=K_{\rm rel}e^{-c_{\rm rel}\ell}\).
+For \(U=C,D\), apply the order and logarithm estimates in
+\eqref{loc:eq:deep-order} directly:
+\[
+ \begin{aligned}
+ \norm{\log\sigma_{N,U}-\log(\sigma^V)_U}
+ &\leq2\delta_\ell\leq N^{-Q_0},\\
+ \norm{\sigma_{N,U}-(\sigma^V)_U}_1
+ &\leq2\delta_\ell\leq N^{-Q_0}.
+ \end{aligned}
+\]
+For the trace bound, let \(\Pi\) be the positive spectral projection
+of the difference.
+The upper order gives
+\(\Tr\Pi[\sigma_{N,U}-(\sigma^V)_U]
+\leq\delta_\ell\Tr\Pi(\sigma^V)_U\leq\delta_\ell\).
+Equal traces make the trace norm twice this positive-part trace.
+No commutation is assumed; a full-interval comparison is equality.
+
+To pass from these trace and logarithm errors to the two capacities
+we need continuity at a faithful comparator. For positive matrices the
+Powers--St{\o}rmer inequality~\cite{PS70} reads
+
+\begin{equation}\label{cap:eq:root-continuity}
+ \norm{\sqrt X-\sqrt Y}_2^2\leq\norm{X-Y}_1.
+\end{equation}
+Changing one affinity argument at a time and applying Hilbert--Schmidt
+Cauchy--Schwarz gives
+
+\begin{equation}\label{cap:eq:affinity-continuity}
+ \abs{\Aff(\rho,\sigma)-\Aff(\omega,\sigma')}
+ \leq \sqrt{\norm{\rho-\omega}_1}
+       +\sqrt{\norm{\sigma-\sigma'}_1}.
+\end{equation}
+For states \(\rho,\omega\) of dimension \(q\), a faithful comparator
+\(\sigma\), and \(e=\frac12\norm{\rho-\omega}_1\), define
+\[
+ g(e)=(1+e)\log(1+e)-e\log e,\qquad g(0)=0.
+\]
+Then
+\begin{equation}\label{cap:eq:relative-continuity}
+ \abs{D(\rho\Vert\sigma)-D(\omega\Vert\sigma)}
+ \leq e\bigl(\log q+2\norm{\log\sigma}\bigr)+g(e).
+\end{equation}
+The right side may be evaluated at any upper bound on \(e\) in \([0,1]\), and
+\begin{equation}\label{cap:eq:g-bound}
+ g(e)\leq e[2+\log(1/e)],\qquad 0<e\leq1.
+\end{equation}
+For entropy continuity, Audenaert's bound \cite[Theorem~1]{Audenaert2007}
+gives \(\abs{S(\rho)-S(\omega)}\leq e\log q+h_2(e)\).
+The function \(g(e)\) dominates \(h_2(e)\), since
+\((1+e)\log(1+e)+(1-e)\log(1-e)\geq0\).
+Trace duality bounds the linear term by \(2e\norm{\log\sigma}\)
+and gives \eqref{cap:eq:relative-continuity}.
+Finally, \(g'(e)=\log((1+e)/e)>0\), and
+\((1+e)\log(1+e)\leq2e\) for \(e\leq1\).
+These give the upper-bound convention and \eqref{cap:eq:g-bound}.
+
+Apply \eqref{cap:eq:relative-continuity} and the inherited version of
+\eqref{eq:local-gibbs-floor} to the \(C\)-output replacements, then use
+the logarithm bound to replace its comparator.
+The entropy cost is \(N^{-Q_0}\) times a fixed power of \(\log N\).
+The two-argument affinity estimate in \eqref{cap:eq:affinity-continuity}
+bounds the state and comparator costs on \(D\) by \(O(N^{-Q_0/2})\).
+Since the actual \(D\) output of \(\widehat\rho\) is admissible in
+\(\ell_{D,N}(t)\), \eqref{cap:eq:prepared-comparison} becomes
+\[
+ D((P_{N,u*}\rho)_C\Vert\sigma_{N,C})
+ \leq C_W\ell_{D,N}(t)
+      +O\bigl(N^{-Q_0/2}(\log N)^{p_0}\bigr)
+\]
+for a fixed \(p_0\).
+Since \(Q_0/2=36>8\), increase \(N_0\) until this error is at most
+\(N^{-8}\).
+Maximizing over \(\rho\) proves \eqref{cap:eq:enlarged} with
+\(C_{\rm en}=C_W\).
+Choose \(K_{\rm en}\geq1\) as above and take one threshold enforcing
+the geometric inclusions, the return requirement for \(K_2\), all
+\(N^{-Q_0}\) localization and marginal-comparison bounds, and this
+final error bound.
+These requirements depend only on \(c_-,c_+\) and the fixed model, and
+are uniform over positions and translated inherited restrictions.
+\end{proof}
+
+\section{Entropy before the threshold}
+\subsection{From one probe to a family of cores}\label{sec:translated-cuts}
+
+The comparison \eqref{cap:eq:enlarged} fixes how much space a probe
+needs around its core. We can now choose cores that cover most of the
+chain and whose probes fall into a bounded number of separated families.
+Leave a strip of width $2r$ between successive cores. We take $r$ larger
+than the $O(\log N)$ propagation distance so that their dynamics can
+later be isolated. Spacing the strips by $L$ and translating the cuts
+will charge a given site for only an $O(r/L)$ fraction of the offsets.
+For both purposes take
+\begin{equation}\label{eq:seam-scales}
+ r=\lceil(\log N)^2\rceil,\qquad L=\lceil(\log N)^4\rceil.
+\end{equation}
+For each offset \(b_0\in\{0,\ldots,L-1\}\), take the cuts
+\[
+ L\leq q\leq N-L,\qquad q\equiv b_0\pmod L,
+\]
+and put
+\[
+ W(q)=\{q-r+1,\ldots,q+r\},\qquad
+ W_{b_0}=\bigcup_qW(q),\qquad
+ V_{b_0}=\Lambda_N\setminus W_{b_0}.
+\]
+Let \(C_{b_0,j}\) be the ordered connected components of \(V_{b_0}\).
+For sufficiently large \(N\),
+\[
+ N\geq4L,\qquad L\geq4r+2,\qquad L-2r>R.
+\]
+Consecutive cuts differ by \(L\). Each internal core has length \(L-2r\),
+and the first and last cuts are between \(L\) and \(2L-1\) sites from
+their respective endpoints. Thus the end cores have lengths in
+\([L-r,2L-r-1]\). The seams are separated by more than \(R\).
+Thus, writing \(f(b_0)\) for their number,
+\begin{equation}\label{eq:core-geometry}
+ \frac L2\leq|C_{b_0,j}|\leq2L,\qquad
+ \dist(C_{b_0,j},C_{b_0,j+1})=2r+1,\qquad
+ f(b_0)\leq N/L+1.
+\end{equation}
+For each offset put $\widetilde\sigma_{b_0}=\bigotimes_j\sigma_{N,C_{b_0,j}}$.
+Put $K=K_{\rm en}$ from Proposition~\ref{cap:prop:enlarged}.
+For the moment write $C_j=C_{b_0,j}$ and set
+\[
+ D_j=C_j^{[\lceil K(|C_j|+\log^2 N)\rceil]},\qquad
+ \chi(K)=\lceil16K+20\rceil .
+\]
+
+Consecutive core midpoints are at least \(L/2\) apart.
+By \eqref{eq:core-geometry}, each probe has radius at most
+\((3K+2)L\) about its core midpoint and size at most
+\[
+ (6K+5)L
+ \leq2(6K+5)(\log N)^4.
+\]
+Give the $j$th interval the color $j\bmod\chi(K)$.
+
+Within each color, subtracting the two radii from the midpoint
+separation \(\chi(K) L/2\) leaves distance at least
+\[
+ (\chi(K)/2-6K-4)L
+ \geq(2K+6)L
+ >\lceil\log^2N\rceil
+\]
+for large \(N\); clipping only improves this separation.
+Proposition~\ref{cap:prop:threshold} applies to each color with
+\(p=4\) and \(K_{\mathrm{size}}=2(6K+5)\).
+These geometric parameters are independent of \(\eta\).
+Summing the affinity bound over the colors gives, for every offset,
+\begin{equation}\label{eq:colored-affinity}
+ \sum_j\ell_{D_j,N}(t)\le\chi(K)\log(2/\eta).
+\end{equation}
+Put $\chi=\chi(K_{\rm en})$. Each core has size at most
+$2L\le4(\log N)^4$ for large $N$. Summing \eqref{cap:eq:enlarged}
+over at most $N$ cores and applying \eqref{eq:colored-affinity} yields
+\begin{equation}\label{eq:capacity-budget}
+ \sum_jh_{C_{b_0,j},N}(u)\leq H_\eta+N^{-7},\qquad
+ H_\eta=\chi C_{\mathrm{en}}\log(2/\eta).
+\end{equation}
+This is uniform in the offset and throughout \(u\in[t-2,t]\).
+
+\smallskip\noindent\textit{Joint inputs.} \label{sec:joint-entropy}
+
+Even with a product comparator, \eqref{eq:capacity-budget} leaves a
+term unaccounted for. For a joint output $\omega_V$ on
+$V=\bigcup_j C_j$, the entropy splits exactly as
+\[
+ D\!\left(\omega_V\middle\Vert\bigotimes_j\sigma_{N,C_j}\right)
+ =\sum_jD(\omega_{C_j}\Vert\sigma_{N,C_j})
+   +\sum_j S(\omega_{C_j})-S(\omega_V).
+\]
+To bound the last term, consider two channels $\Phi,\Psi$ with
+outputs $A,B$ and a joint
+input $\theta$. Suppose $\Phi$ measures a finite POVM $(F_f)$ and
+prepares a state $\omega_f$ on outcome $f$. Write $p_f$ for its
+probability and $\xi_f$ for the conditional input of $\Psi$,
+omitting outcomes of zero probability. Then
+\[
+ \zeta=(\Phi\otimes\Psi)(\theta)=\sum_f p_f\,\omega_f\otimes\beta_f,
+ \qquad \beta_f=\Psi(\xi_f),\qquad \zeta_B=\sum_f p_f\beta_f .
+\]
+Keeping the classical outcome $F$ in place of $A$ gives the state
+$\sum_f p_f|f\rangle\langle f|\otimes\beta_f$. Preparing $\omega_f$
+from $f$ is a channel, so data processing bounds the correlation by
+\begin{equation}\label{eq:measured-correlation}
+ \begin{aligned}
+ I(A:B)_\zeta
+ &\le I(F:B)=S(\zeta_B)-\sum_f p_f S(\beta_f)\\
+ &=\sum_f p_f D(\beta_f\Vert\sigma_B)-D(\zeta_B\Vert\sigma_B)
+ \end{aligned}
+\end{equation}
+for every faithful $\sigma_B$. This is the conditional entropy
+inequality used in \cite[Theorem~1, Eq.~(14)]{Shor02}. Applying
+the entropy identity above to $A,B$, the negative term in
+\eqref{eq:measured-correlation} cancels $D(\zeta_B\Vert\sigma_B)$.
+Thus
+\[
+ D(\zeta\Vert\sigma_A\otimes\sigma_B)
+ \le D(\Phi(\theta_{A_{\rm in}})\Vert\sigma_A)
+       +\sum_f p_f D(\Psi(\xi_f)\Vert\sigma_B).
+\]
+Each conditional input is admissible for the second channel.
+Writing $\mathcal C(\Phi,\sigma)=\max_\xi D(\Phi(\xi)\Vert\sigma)$
+and maximizing over the original joint input gives
+\begin{equation}\label{eq:eb-capacity}
+ \mathcal C(\Phi\otimes\Psi,\sigma_A\otimes\sigma_B)
+ \le\mathcal C(\Phi,\sigma_A)+\mathcal C(\Psi,\sigma_B).
+\end{equation}
+Here $\Psi$ may itself be the product of all the remaining core
+channels. Iterating therefore bounds the joint relative entropy by
+the sum of the single-core capacities. It remains to realize these
+measurements for the isolated core channels at time $u$ and to compare
+their outputs with those of the chain.
+
+\begin{prop}[Joint output entropy from core capacities]\label{prop:joint-entropy}
+Fix \(0<c_-\leq c_+<\infty\). Use the cores and product comparators from
+Section~\ref{sec:translated-cuts}. For all sufficiently large \(N\),
+every offset \(b_0\), every \((c_-/2)\log N\leq u\leq(c_++1)\log N\), and
+every physical state \(\rho\),
+\begin{equation}\label{eq:actual-joint-entropy}
+ D\bigl((P_{N,u*}\rho)_{V_{b_0}}\Vert\widetilde\sigma_{b_0}\bigr)
+ \leq\sum_jh_{C_{b_0,j},N}(u)+N^{-8}.
+\end{equation}
+The volume threshold depends only on \(c_-,c_+\) and the fixed model.
+\end{prop}
+
+\begin{proof}
+Fix an offset and suppress \(b_0\).
+Use the locality constants of Lemma~\ref{loc:lem:locality},
+with \(a_{\mathrm{loc}}=1/2\), and choose
+\[
+ a_{\mathrm{loc}}K_J>v(c_++1)+20,\qquad
+ R_J=\lceil K_J\log N\rceil,\qquad U_j=C_j^{[R_J]}.
+\]
+By \eqref{eq:core-geometry} and \(r/\log N\to\infty\), the collars are
+disjoint and have size \(O((\log N)^4)\).
+The simultaneous-cut estimate compares the actual joint output on
+\(V_{b_0}\) with
+\[
+ \left(\bigotimes_jM_{j,u}\right)(\rho_{\bigcup_jU_j}),
+ \qquad M_{j,u}=\Tr_{U_j\setminus C_j}P_{U_j,u*}.
+\]
+The input is the entire joint collar marginal and may be entangled.
+The unhalved diamond error is at most
+\(C_{\mathrm{loc}}Nu\,e^{vu-a_{\mathrm{loc}}R_J}\).
+Our choice of \(K_J\) makes the half-trace error at most
+\(e_N=N^{-12}\), uniformly over the stated times, offsets, and inputs.
+
+\smallskip\noindent\textit{Constructing the local measurements.}
+On an inherited interval $G$ of length $n$, put $\sigma=\sigma^G$,
+$k=d^n$, and $E_{\sigma,*}(\xi)=(\Tr\xi)\sigma$. Choose a Hermitian
+KMS orthonormal eigenbasis $X_0=I$, $\cD_GX_a=-\lambda_a X_a$.
+The gap proved before \eqref{eq:physical-smoothing} gives
+$\lambda_a>0$ for $a>0$. A single nonconstant mode can be realized
+by a two-outcome measurement. With $M_a=\|X_a\|$, take
+\[
+ \mathsf F_{a,\pm}=(I\pm X_a/M_a)/2,\qquad
+ \omega_{a,\pm}=\Gamma_\sigma(I\pm X_a/M_a).
+\]
+The effects sum to $I$ and the prepared states have trace one since
+$\Tr(\sigma X_a)=0$. Expanding the two signs gives
+\[
+ \mathcal A_a(\xi)=\sum_\pm\Tr(\mathsf F_{a,\pm}\xi)\omega_{a,\pm}
+ =(\Tr\xi)\sigma+M_a^{-2}\Tr(X_a\xi)\Gamma_\sigma(X_a).
+\]
+Thus the KMS spectral expansion is exactly
+\begin{equation}\label{ret:eq:finite-prepare}
+ P_{G,t*}=\left(1-\sum_{a>0}p_a(t)\right)E_{\sigma,*}
+         +\sum_{a>0}p_a(t)\mathcal A_a,\qquad
+ p_a(t)=e^{-\lambda_at}M_a^2 .
+\end{equation}
+The only coefficient whose sign remains to be checked is the
+replacement weight. The physical second-moment bound from
+\eqref{eq:physical-smoothing} controls each $M_a$: for $v\ge s_G$,
+duality and KMS Cauchy--Schwarz give
+\[
+ e^{-\lambda_av} M_a
+ =\sup_\xi\big|\Tr[(P_{G,v*}\xi-\sigma)X_a]\big|
+ \le\sqrt{b_G(v)}\le\tfrac12 .
+\]
+Here $b_G$ is nonincreasing by KMS contraction. Consequently
+$\sum_{a>0}p_a(3v)\le\tfrac14\sum_{a>0}e^{-\lambda_av}$.
+The remaining sum counts all the nonconstant modes, with multiplicity.
+We bound it by the trace of a completely positive map.
+
+Indeed $\Trlin(E_{\sigma,*})=1$ and
+$\Trlin(P_{G,v*})=1+\sum_{a>0}e^{-\lambda_av}$. For a completely
+positive map $T$ with Kraus operators $V_l$,
+$\Trlin(T)=\sum_l|\Tr V_l|^2\ge0$. It therefore suffices that
+$\tfrac32E_{\sigma,*}-P_{G,v*}$ be completely positive by some
+$v=O(\log^2(n+2))$. To verify this, we prove at the same time the
+two-sided estimate
+\begin{equation}\label{ret:eq:actual-return}
+ (1-\epsilon)E_{\sigma,*}\le_{\rm CP}P_{G,v*}
+ \le_{\rm CP}(1+\epsilon)E_{\sigma,*},
+ \quad v\ge u_n(\epsilon)=K_{\rm ret}
+ [\log^2(n+2)+\log(1/\epsilon)],\quad 0<\epsilon\le1 .
+\end{equation}
+The spectral sum will use $\epsilon=1/2$.
+
+Fix a faithful reference state $\omega_{\mathsf R}$ and write
+$\omega=\omega_{\mathsf R}\otimes\sigma$. The local estimate
+\eqref{ret:eq:amplitude} permits this reference. The squared amplitude
+must now be compared with its own generated reference marginal.
+
+Let
+\(\mathbb E_{\mathsf R}
+=(\id_{\mathsf R}\otimes\Tr(\sigma\,\cdot))\), with physical identity
+adjoined; this is the KMS orthogonal projection onto the reference
+algebra.
+For \(Y\geq0\) with \(\mathbb E_{\mathsf R}Y=I\), put
+\[
+\begin{aligned}
+ M&=\|Y\|_{\mathrm{KMS},\omega}^2
+   =1+\|Y-I\|_{\mathrm{KMS},\omega}^2,\\
+ B&=\omega^{1/4}Y\omega^{1/4},
+ \qquad \widehat\rho=B^2/M,\\
+ O&=\omega^{1/4}Y\omega^{-1/4}/\sqrt M.
+\end{aligned}
+\]
+Then \(\widehat\rho=O\omega O^*\), \(O\) has unit GNS norm, and the
+commuting quarter-modular isometry gives
+\(\mathcal E_{\mathrm{GNS},\omega}^{\cD_G}(O)
+=\mathcal E_{\mathrm{KMS},\omega}^{\cD_G}(Y)/M\).
+For every reference state \(\eta\), cyclicity and
+\(\mathbb E_{\mathsf R}Y=I\) give
+\[
+ \begin{aligned}
+ \Tr(\sqrt{\widehat\rho}\sqrt{\eta\otimes\sigma})
+ &=M^{-1/2}\Tr\!\left[
+ Y(\omega_{\mathsf R}^{1/4}\eta^{1/2}
+        \omega_{\mathsf R}^{1/4}\otimes\sigma)\right]\\
+ &=M^{-1/2}\Tr(\omega_{\mathsf R}^{1/2}\eta^{1/2})
+ \leq M^{-1/2}.
+ \end{aligned}
+\]
+Apply $D\ge-2\log\Aff$ with $\eta=\widehat\rho_{\mathsf R}$, on
+its support if necessary. Then
+$\log M\le D(\widehat\rho\Vert\widehat\rho_{\mathsf R}\otimes\sigma)$.
+Using \eqref{ret:eq:amplitude} and multiplying by $M$ gives
+\begin{equation}\label{ret:eq:nash}
+ M\log M\leq
+ A_n\mathcal E_{\mathrm{KMS},\omega}^{\cD_G}(Y)+M.
+\end{equation}
+Put $k=d^n$, $A=A_n=C_A\log(n+2)$, $g=\alpha/2$ and
+$L=\max\{1,\log(k/\lambda_{\min}(\sigma))\}$.
+For a pure joint state \(\ket\psi\bra\psi\) of Schmidt rank \(s\leq k\),
+Cauchy--Schwarz in its Schmidt expansion gives
+\(\ket\psi\bra\psi\leq s\psi_{\mathsf R}\otimes I_G\).
+Summing a positive pure-state decomposition gives, for every joint input,
+\begin{equation}\label{ent:eq:physical-ceiling}
+ \rho\leq k\rho_{\mathsf R}\otimes I_G.
+\end{equation}
+This includes singular and entangled inputs and implies
+\(\supp\rho\subseteq\supp\rho_{\mathsf R}\otimes\cH_G\).
+Restrict the reference to this support and set
+\(\omega=\rho_{\mathsf R}\otimes\sigma\) and
+\(Y=\omega^{-1/2}\rho\omega^{-1/2}\).
+Reversibility gives
+\(\rho_t=\omega^{1/2}Y_t\omega^{1/2}\), where
+\(Y_t=(\id_{\mathsf R}\otimes P_{G,t})Y\geq0\).
+The identities \(\mathbb E_{\mathsf R}Y_t=I\) and
+\(\Tr(\omega Y_t)=1\) persist.
+Whitening \eqref{ent:eq:physical-ceiling} gives
+\(0\leq Y\leq B_0I\), with
+\[
+\begin{aligned}
+ M(t)&=\|Y_t\|_{\mathrm{KMS},\omega}^2,\\
+ M(0)&=\Tr(\rho Y)\leq B_0=\frac{k}{\lambda_{\min}(\sigma)}.
+\end{aligned}
+\]
+No reference eigenvalue enters this bound.
+For $M(t)$ the identity $M'=-2\mathcal E_{\rm KMS,\omega}^{\cD_G}(Y_t)$
+and \eqref{ret:eq:nash} give the same scalar differential inequality
+as in \eqref{eq:collision-decay}. With $\tau=(A/2)\log L$ we therefore
+have $M(\tau)\le e^2$.
+
+The physical gap $g=\alpha/2$ proved before
+\eqref{eq:physical-smoothing} persists on the orthogonal complement
+of the reference algebra: tensor a physical KMS eigenbasis with a
+reference matrix basis. Since $Y_t-I$ lies in that complement,
+\[
+ \|\omega^{-1/4}(\rho_{\tau+w}-\omega)\omega^{-1/4}\|_2^2
+ =M(\tau+w)-1\leq(e^2-1)e^{-2gw}\qquad(w\ge0).
+\]
+Choose $v_1=(2g)^{-1}\log[2(e^2-1)/\epsilon]$ and $\delta=\epsilon/2$.
+At time $\tau+v_1$ the squared collision distance in the last display
+is at most $\delta$, uniformly over all joint inputs. We now apply this
+bound to the quadratic form of the Choi matrix at twice that time.
+
+Set \(Q=P_{G,\tau+v_1}\), and choose Kraus matrices \(K_l\) for \(Q_*\).
+The relation \(Q_*\Gamma_\sigma=\Gamma_\sigma Q\) gives another Kraus
+family \(K'_j=\sigma^{1/2}K_j^*\sigma^{-1/2}\) for \(Q_*\).
+Consequently \(K'_jK_l\) is a Kraus family for \(Q_*^2\).
+With the physical factor first, write
+\(\vecop(A)=\sum_{a,b}A_{ab}\ket{a,b}\) and
+\(J_F=(F\otimes\id)(\ket{\vecop(I)}\bra{\vecop(I)})\).
+Define
+\[
+ Z=(\sigma^{-1/2}\otimes I)J_{Q_*^2}
+       (\sigma^{-1/2}\otimes I)-I,\qquad
+ C(A)_{jl}=\Tr(AK_j^*\sigma^{-1/2}K_l).
+\]
+The rank-one Choi expansion of the whitened Kraus matrices gives
+\[
+ q(A):=\langle\vecop(A),Z\vecop(A)\rangle
+ =\|C(A^*)\|_2^2-\|A\|_2^2.
+\]
+For \(W\geq0\), \(\|W\|_2=1\), take
+\(\rho_W=\ket{\vecop(W)}\bra{\vecop(W)}\) and
+\(\omega_W=\sigma\otimes(W^2)^{\mathsf T}\).
+The latter uses the actual reference marginal of \(\rho_W\).
+The output is
+\(\sum_l\ket{\vecop(K_lW)}\bra{\vecop(K_lW)}\), and its weighted
+Gram matrix satisfies
+\[
+ \begin{aligned}
+ \langle\vecop(K_jW),\omega_W^{-1/2}\vecop(K_lW)\rangle
+ &=\Tr(WK_j^*\sigma^{-1/2}K_l)=C(W)_{jl},\\
+ \|\omega_W^{-1/4}
+ ((Q_*\otimes\id)(\rho_W)-\omega_W)\omega_W^{-1/4}\|_2^2
+ &=\|C(W)\|_2^2-1=q(W).
+ \end{aligned}
+\]
+For singular \(W\), use the inverse on its support.
+Cyclicity and \(W1_{\supp W}=W\) remove the support projection,
+and the output has the same reference support.
+The collision bound and homogeneity therefore give
+\[
+ 0\leq q(W)\leq\delta\|W\|_2^2\qquad(W\geq0).
+\]
+
+For Hermitian \(X=X_+-X_-\), the identity
+\(q(X)=2q(X_+)+2q(X_-)-q(|X|)\) gives
+\(-\delta\|X\|_2^2\leq q(X)\leq2\delta\|X\|_2^2\).
+Conjugation of matrix entries and trace cyclicity show that \(C(X)\)
+is Hermitian whenever \(X\) is Hermitian.
+Thus \(\Tr(C(X)C(Y))\) is real for Hermitian \(X,Y\), and the complex
+cross terms cancel:
+\(q(X+iY)=q(X)+q(Y)\).
+Since \(\|X+iY\|_2^2=\|X\|_2^2+\|Y\|_2^2\), the same bounds hold
+for every complex matrix. Hence \(-\delta I\leq Z\leq2\delta I\).
+Undo the congruence and use \(J_{E_{\sigma,*}}=\sigma\otimes I\).
+The Choi criterion \cite{Choi75} applies to both difference maps
+without a trace-preservation assumption. We obtain
+\[
+ (1-\delta)E_{\sigma,*}
+ \leq_{\mathrm{CP}}Q_*^2
+ \leq_{\mathrm{CP}}(1+2\delta)E_{\sigma,*}.
+\]
+With $\delta=\epsilon/2$ this proves \eqref{ret:eq:actual-return} at
+time $2(\tau+v_1)=A_n\log L+(2/\alpha)\log[2(e^2-1)/\epsilon]$.
+The Gibbs floor gives $L\le\max\{1,2n(\log d+\beta J_0)\}$, so this
+time is at most $u_n(\epsilon)$ with $K_{\rm ret}$ depending only on
+the model and $\alpha$. Later completely positive composition preserves
+the order and fixes replacement.
+
+Take $u_0=u_n(1/2)$, increasing $K_{\rm ret}$ so that $u_0\ge s_G$
+for every inherited block. Taking the linear trace of the upper
+difference in \eqref{ret:eq:actual-return} at $u_0$ gives
+\[
+ \sum_{a>0}e^{-\lambda_a u_0}\le\tfrac12,\qquad
+ \sum_{a>0}p_a(t)\le\tfrac14\sum_{a>0}e^{-\lambda_a u_0}\le\tfrac18
+ \quad(t\ge3u_0).
+\]
+Thus \eqref{ret:eq:finite-prepare} is a convex mixture of
+measure-and-prepare channels, including Gibbs replacement with weight
+at least $7/8$ \cite[Theorem~4]{HSR03}. For $G=U_j$ the time $3u_0$
+is $O((\log\log N)^2)$, below $(c_-/2)\log N$ for large $N$.
+Tracing out $U_j\setminus C_j$ in each prepared state gives the
+required representation for $M_{j,u}$.
+
+\smallskip\noindent\textit{Returning to the chain.}
+Iterating \eqref{eq:eb-capacity} bounds the cut joint entropy at
+\(\widetilde\sigma_{b_0}\) by \(\sum_j\mathcal C(M_{j,u},\sigma_{N,C_j})\),
+including for entangled collar inputs. Every collar input extends
+to a full-chain state. Taking its core marginal in the same cut
+comparison and using \eqref{cap:eq:relative-continuity} gives
+\[
+ \mathcal C(M_{j,u},\sigma_{N,C_j})
+ \leq h_{C_j,N}(u)+e_N|C_j|(\log d+2B)+g(e_N).
+\]
+There are $f(b_0)+1$ cores for $f(b_0)$ seams, and one further
+continuity cost for the joint replacement. Since
+$\sum_j|C_j|=|V_{b_0}|$, the total cost is at most
+\begin{equation}\label{eq:joint-continuity-cost}
+ 2e_N|V_{b_0}|(\log d+2B)+(f(b_0)+2)g(e_N).
+\end{equation}
+Here \eqref{eq:local-gibbs-floor} bounds the product logarithm by
+\(B|V_{b_0}|\). Since \(|V_{b_0}|,f(b_0)\leq N\) and \(e_N=N^{-12}\),
+\eqref{cap:eq:g-bound} makes the total cost at most \(N^{-8}\).
+\end{proof}
+For sufficiently large $N$, $[t-2,t]\subset[(c_-/2)\log N,(c_++1)\log N]$.
+Hence \eqref{eq:capacity-budget} and \eqref{eq:actual-joint-entropy} give
+\begin{equation}\label{eq:bounded-joint}
+ D((P_{N,u*}\rho)_{V_{b_0}}\Vert\widetilde\sigma_{b_0})
+ \le H_\eta+N^{-7}+N^{-8}
+\end{equation}
+for every offset, every $u$ in this time interval, and every physical input.
+
+\subsection{The entropy lost at the seams}\label{sec:conditional-production}\label{ent:subsec:production}
+It remains to recover the sites in $W_{b_0}$. At a physical state
+$\omega$, the exact erasure identity is
+\[
+ D(\omega\Vert\sigma_N)=
+ D(\omega_{V_{b_0}}\Vert\sigma_{N,V_{b_0}})+\Delta_{W_{b_0}}(\omega).
+\]
+The comparator in the first term can be replaced by
+$\widetilde\sigma_{b_0}$ because the cores are separated. For the
+second term a bound by the number of erased sites would still grow
+with $N$. Instead, a site contributes only for cuts passing nearby.
+We first express the cost of erasing separated strips in terms of
+local deficits, then average over the position of the cut.
+
+For the erasure identity let \(\Lambda\) be any finite set of
+\(d\)-dimensional sites and no range assumption is required.
+Let \(H=\sum_U\Phi_U\) be a finite sum of commuting selfadjoint
+interactions, let \(\beta>0\), and let
+\(\sigma=e^{-\beta H}/\Tr e^{-\beta H}\).
+Let \(V_1,\ldots,V_q\) be disjoint nonempty physical subsets,
+\(q\geq1\), such that no nonzero interaction meets two distinct
+\(V_j\). Put
+\[
+ V=\bigcup_{j=1}^qV_j,\qquad B=\Lambda\setminus V.
+\]
+\begin{lem}[Erasing separated sets]
+\label{loc:lem:markov}
+With \(\sigma_\varnothing=1\) and all logarithms embedded by identities,
+\begin{equation}
+\label{loc:eq:complement-log}
+ (q-1)\log\sigma+\log\sigma_B
+ -\sum_{j=1}^q\log\sigma_{V_j^c}=0.
+\end{equation}
+For every finite reference and every joint state \(\rho\), including
+singular states,
+\begin{equation}
+\label{loc:eq:erasure-tensorization}
+ \Delta_V(\rho)\leq\sum_{j=1}^q\Delta_{V_j}(\rho).
+\end{equation}
+For a potential of edge diameter at most \(R\), pairwise distances
+\(\dist(V_j,V_k)>R\) suffice for the hypothesis.
+\end{lem}
+
+\begin{proof}
+Assign terms avoiding \(V\) to \(H_0\), and each remaining nonzero
+term to the unique \(H_j\) whose \(V_j\) it meets.
+Then
+\[
+ \begin{gathered}
+ H=H_0+\sum_jH_j,\qquad
+ \supp H_0\subseteq B,\qquad \supp H_j\subseteq B\cup V_j,\\
+ K_0=e^{-\beta H_0},\qquad K_j=e^{-\beta H_j},\qquad
+ L_j=\Tr_{V_j}K_j,\qquad Z=\Tr e^{-\beta H}.
+ \end{gathered}
+\]
+The \(K_j\) are commuting and strictly positive.
+Their partial traces \(L_j\) are strictly positive.
+For \(j\neq k\), \(K_k\) acts identically on \(V_j\), so tracing
+\([K_j,K_k]=0\) over \(V_j\) gives \([L_j,K_k]=0\).
+Tracing \([K_0,K_j]=0\) gives \([K_0,L_j]=0\);
+a further trace over \(V_k\) gives \([L_j,L_k]=0\).
+No relation between \(L_j\) and \(K_j\) is required.
+The exact marginals are
+\[
+ \sigma=Z^{-1}K_0\prod_jK_j,\qquad
+ \sigma_B=Z^{-1}K_0\prod_jL_j,\qquad
+ \sigma_{V_j^c}=Z^{-1}K_0L_j\prod_{k\neq j}K_k.
+\]
+Each product has mutually commuting strictly positive factors.
+Taking logarithms of the three products above gives
+\eqref{loc:eq:complement-log}. The coefficient of each \(\log K_j\)
+is \((q-1)-(q-1)=0\), and each \(\log L_j\) occurs once on each side.
+The \(\log K_0\) and normalization terms also cancel.
+
+Expanding the deficits cancels the reference entropy and, by
+\eqref{loc:eq:complement-log}, the Gibbs logarithms.
+With \(V_{<j}=V_1\cdots V_{j-1}\) and
+\(V_{>j}=V_{j+1}\cdots V_q\), the complete chain identity is
+\[
+ \begin{aligned}
+ \sum_j\Delta_{V_j}(\rho)-\Delta_V(\rho)
+ &=\sum_jS(\rho_{V_j^c})-(q-1)S(\rho)-S(\rho_B)\\
+ &=S(V_1\cdots V_q\mid\mathsf R B)_\rho
+   -\sum_jS(V_j\mid\mathsf R B V_{<j}V_{>j})_\rho\\
+ &=\sum_j\left[
+ S(V_j\mid\mathsf R B V_{<j})_\rho
+ -S(V_j\mid\mathsf R B V_{<j}V_{>j})_\rho
+ \right]\geq0.
+ \end{aligned}
+\]
+The last equality is the conditional-entropy chain rule;
+each summand is nonnegative by strong subadditivity~\cite{LR73}.
+All physical marginals in the first line retain \(\mathsf R\).
+This proves \eqref{loc:eq:erasure-tensorization}, including \(q=1\),
+empty \(B\) with scalar empty-space factors, and singular \(\rho\):
+the finite entropy expressions are interpreted on the reference support.
+Finally, an interaction meeting two regions at distance greater than
+\(R\) would have diameter greater than \(R\).
+\end{proof}
+
+By Lemma~\ref{loc:lem:markov},
+the separated seams satisfy
+
+\[
+ \Delta_{W_{b_0}}(\omega)
+ \leq\sum_{q\text{ at offset }b_0}\Delta_{W(q)}(\omega).
+\]
+Each actual cut belongs to exactly one offset, and
+\(W(q)\subseteq B(q,r)\).
+The summed regional bound of \cite[Theorem~3.1]{GGW26} gives, at the
+original state and its Gibbs comparator,
+
+\begin{equation}\label{ent:eq:summed-regional-charges}
+ \sum_{i\in G}\Delta_{B(i,h)}(\rho)
+ \leq C_{\mathrm{ch}}(1+h)\sum_{i\in G}\Delta_i(\rho).
+\end{equation}
+with $C_{\rm ch}\ge1$ depending only on $\beta,d,R,J_0$. Indeed, the
+cited bound is for balls of radius $R\ell$, with coefficient $O(1+\ell)$.
+Take $\ell=\lceil h/R\rceil$ and use monotonicity of the erasure deficit
+under inclusion. This also holds after clipping to $G$, with a finite
+reference and for singular inputs. Since $W(q)\subseteq B(q,r)$,
+summing over the offsets gives
+
+\begin{equation}\label{eq:averaged-seam-charge}
+\begin{aligned}
+ \frac1L\sum_{b_0=0}^{L-1}\Delta_{W_{b_0}}(\omega)
+ &\leq\frac1L\sum_{q=1}^N\Delta_{B(q,r)}(\omega)\\
+ &\leq\theta_N\sum_i\Delta_i(\omega),
+ \qquad \theta_N=\frac{C_{\mathrm{ch}}(1+r)}{L}.
+\end{aligned}
+\end{equation}
+For the product comparator $\widetilde\sigma_{b_0}$, Proposition~\ref{loc:prop:marginals} bounds the logarithm error by
+\[
+ \norm{\log\sigma_{N,V_{b_0}}-\log\widetilde\sigma_{b_0}}
+ \leq2K_{\mathrm{rel}}(N/L+1)e^{-c_{\mathrm{rel}}(2r+1)}
+ \leq N^{-8}.
+\]
+The last bound follows from \(r\geq(\log N)^2\).
+The literal erasure identity
+\(D(\omega\Vert\sigma_N)
+ =D(\omega_{V_{b_0}}\Vert\sigma_{N,V_{b_0}})
+  +\Delta_{W_{b_0}}(\omega)\),
+followed by comparator replacement and averaging, now gives
+\begin{equation}\label{eq:seam-entropy-assembly}
+ D(\omega\Vert\sigma_N)
+ \leq\frac1L\sum_{b_0=0}^{L-1}
+ D(\omega_{V_{b_0}}\Vert\widetilde\sigma_{b_0})
+ +\theta_N\sum_i\Delta_i(\omega)+N^{-8}.
+\end{equation}
+
+For $\omega=P_{N,u*}\rho$ the first term is bounded by
+\eqref{eq:bounded-joint}. The remaining term has a small coefficient
+$\theta_N$, but $\sum_i\Delta_i(\omega)$ can still grow with $N$.
+Along the trajectory the entropy decreases at rate $\cI_N(\omega)$.
+If this rate controls the sum at the same state $\omega$, then a
+large seam cost forces rapid entropy decay. We establish that
+comparison site by site.
+
+Let \(\cD_i=\cD_{\Gamma,i}\) be the site generator inherited from the ambient interval.
+Write $\cD_A^\Gamma=\sum_{i\in A}\cD_i$ for the ambient row sum, distinct from the isolated generator $\cD_A$ computed from $H_A$.
+\begin{prop}[Entropy loss and production]\label{ent:prop:production}
+For every finite reference, faithful \(\omega_{\mathsf R}\),
+\(\omega=\omega_{\mathsf R}\otimes\sigma\), faithful joint state \(\rho\),
+and \(A\subseteq\Gamma\), the singleton estimate and its summed
+consequence are
+\begin{equation}\label{ent:eq:summed-production}
+\begin{aligned}
+ c\,\Delta_i(\rho\mid\omega)
+ &\leq\mathcal I_{\cD_i}(\rho\mid\omega),
+ \qquad c=\frac{g_-}{m_*}=g_-d^{-2(2R+1)},\\
+ \sum_{i\in A}\Delta_i(\rho\mid\omega)
+ &\leq c^{-1}\mathcal I_{\cD_A^\Gamma}(\rho\mid\omega),
+ \qquad \cD_A^\Gamma=\sum_{i\in A}\cD_{\Gamma,i}.
+\end{aligned}
+\end{equation}
+The constant is independent of volume, frequency spacings, and input
+or reference dimensions and spectra.
+It persists under interaction deletion with inherited baths and rates
+whose lower bound covers the new frequencies.
+\end{prop}
+
+\begin{proof}
+For this comparison we use two integral identities at $(\rho,\omega)$.
+Write
+
+\(\mathsf L_\eta(Y)=\eta Y\),
+\(\mathsf R_\eta(Y)=Y\eta\), and
+\(\langle Y,Z\rangle_{\mathrm{HS}}=\Tr(Y^*Z)\).
+For a state \(\rho\), a faithful state \(\omega\), and \(u>0\), put
+\(w(u)=\frac{u}{(1+u)^2}\) and
+\[
+ \begin{aligned}
+ \mathsf M_u&=\mathsf L_\rho+u\mathsf R_\omega,
+ \qquad Z_u=\mathsf M_u^{-1}(\rho-\omega),\\
+ \|Y\|_{\rho,\omega;u}^2
+ &=\Tr(\rho YY^*)+u\Tr(\omega Y^*Y).
+ \end{aligned}
+\]
+The mixed-resolvent projection formula
+\cite[Lemma~A.1, (A.2)]{GGW26} gives
+\begin{equation}\label{ent:eq:conditional-resolvent}
+ \Delta_U(\rho\mid\omega)
+ =\int_0^\infty
+ w(u)\dist_{\rho,\omega;u}(Z_u,\cV_U)^2\,du.
+\end{equation}
+The distance is taken in the full complex matrix space. The formula
+allows singular \(\rho\), unequal exterior marginals, and arbitrary
+finite reference factors.
+
+For faithful \(\rho,\omega\) and a unital Heisenberg GKLS generator
+\(\mathcal K\) with \(\mathcal K_*(\omega)=0\), define
+\[
+ \Gamma_{\mathcal K}(Y)
+ =\mathcal K(Y^*Y)-\mathcal K(Y^*)Y-Y^*\mathcal K(Y),\qquad
+ \mathcal I_{\mathcal K}(\rho\mid\omega)
+ =-\Tr\!\left[\mathcal K_*(\rho)(\log\rho-\log\omega)\right].
+\]
+The stationary square-field calculation in
+\cite[proof of Lemma~H.3]{GGW26} gives, for this general generator,
+\begin{equation}\label{ent:eq:production-resolvent}
+ \mathcal I_{\mathcal K}(\rho\mid\omega)
+ =\int_0^\infty w(u)
+ \left\{
+ \Tr\bigl(\rho\Gamma_{\mathcal K}(Z_u^*)\bigr)
+ +u\Tr\bigl(\omega\Gamma_{\mathcal K}(Z_u)\bigr)
+ \right\}du.
+\end{equation}
+There is no factor \(1/2\) in \(\Gamma_{\mathcal K}\).
+To verify the identity, set
+\(\mathcal Q_u=\langle\rho-\omega,Z_u\rangle_{\mathrm{HS}}\) and
+\(A=\mathcal K_*(\rho)\).
+The differential formula \cite[(H.2)]{GGW26}, with the second state
+fixed, gives
+\[
+ -d\mathcal Q_u[A,0]
+ =\Tr\bigl(\rho\mathcal K(Z_uZ_u^*)\bigr)
+  -2\RePart\Tr\bigl(\rho\mathcal K(Z_u)\bigr).
+\]
+Using \(Z_u^*\rho+u\omega Z_u^*=\rho-\omega\), its adjoint, and
+stationarity rewrites the right side as
+\(\Tr(\rho\Gamma_{\mathcal K}(Z_u^*))
++u\Tr(\omega\Gamma_{\mathcal K}(Z_u))\).
+
+In a faithful neighborhood of the pair, the inverse resolvent and
+\(Z_u\) have norms at most \(C/(1+u)\).
+The weighted derivative is therefore bounded by
+\(C'u/(1+u)^3\), which is integrable.
+Differentiating the full entropy integral \cite[(A.1)]{GGW26}
+under the integral sign proves \eqref{ent:eq:production-resolvent}.
+
+The identities extend under finite reference amplification. By Section~\ref{sec:reversibility}, each amplified Davies row fixes $\omega$, so both apply to the row at $i$.
+
+Expanding $\mathsf S_i(Y)=\sum_a[S_{i,a},Y]^*[S_{i,a},Y]$ by \eqref{eq:basis-completeness} gives
+\[
+ \begin{aligned}
+ \mathsf S_i(Y)
+ &=E_i(Y^*Y)-E_i(Y)^*Y-Y^*E_i(Y)+Y^*Y\\
+ &=E_i(Y^*Y)-E_i(Y)^*E_i(Y)
+   +(Y-E_iY)^*(Y-E_iY)\\
+ &\geq(Y-E_iY)^*(Y-E_iY).
+ \end{aligned}
+\]
+The last inequality is Schwarz for the UCP erasure \(E_i\);
+the identity coupling contributes zero.
+Applying it to \(Z,Z^*\), and using \(E_iZ\in\cV_i\), gives
+\[
+ \Tr(\rho\mathsf S_i(Z^*))+u\Tr(\omega\mathsf S_i(Z))
+ \geq\|Z-E_iZ\|_{\rho,\omega;u}^2
+ \geq\dist_{\rho,\omega;u}(Z,\cV_i)^2.
+\]
+This requires no invariance of \(\omega\) under \(E_i\).
+
+For each ambient row in an inherited interval \(\Gamma\), the full
+actual square field expanded in Section~\ref{sec:reversibility} gives
+\begin{equation}\label{ent:eq:davies-square-comparison}
+ \Gamma_{\cD_{\Gamma,i}}(Y)
+ \geq g_-\sum_{a,\nu}
+ [S_{i,a}^\Gamma(\nu),Y]^*[S_{i,a}^\Gamma(\nu),Y]
+ \geq\frac{g_-}{m_*}\mathsf S_i(Y).
+\end{equation}
+With \(c=g_-/m_*\), insert the operator comparison
+\eqref{ent:eq:davies-square-comparison} at both \(Z_u\) and \(Z_u^*\)
+in \eqref{ent:eq:production-resolvent}, at the original pair
+\((\rho,\omega)\).
+The erasure-distance estimate and
+\eqref{ent:eq:conditional-resolvent} give
+\[
+ \mathcal I_{\cD_i}(\rho\mid\omega)
+ \geq c\int_0^\infty w(u)
+       \dist_{\rho,\omega;u}(Z_u,\cV_i)^2\,du
+ =c\,\Delta_i(\rho\mid\omega).
+\]
+Production is linear in the generator at this fixed pair, so summing
+the ambient rows proves \eqref{ent:eq:summed-production}.
+Deletion preserves the component count and row stationarity with the
+inherited rate bounds, so the same proof retains \(c=g_-/m_*\).
+\end{proof}
+
+\subsection{Entropy one unit before the threshold}
+
+We now have a bound on the retained cores for every translated cut,
+and a bound on the average cost of the omitted sites in terms of entropy
+production. Together they give a differential inequality on $[t-2,t-1]$.
+Its relaxation time is $O(r/L)$, short enough to absorb the initial
+entropy ceiling $BN$ in one unit of time.
+
+\begin{prop}[Entropy before a mixing threshold]\label{thm:past-entropy}
+Fix $0<c_-\le c_+<\infty$. There are model- and band-dependent constants
+$K_{\rm en},C_{\rm en}\ge1$ such that, for $0<\epsilon<1$ and sufficiently
+large $N$ depending also on $\epsilon$, every $t\in[c_-\log N,c_+\log N]$ satisfies $t\ge2$ and
+\begin{equation*}\tag{II}\label{eq:past-entropy}
+ d_N(t)\le1-\epsilon\quad\Longrightarrow\quad
+ \max_\rho D(P_{N,(t-1)*}\rho\Vert\sigma_N)\le E_\epsilon .
+\end{equation*}
+Here $E_\epsilon=1+\chi C_{\rm en}\log(2/\epsilon)$ and $\chi=\lceil16K_{\rm en}+20\rceil$.
+\end{prop}
+
+\begin{proof}
+Fix $t$ in the stated band with $d_N(t)\le1-\epsilon$, and write
+$\rho_u=P_{N,u*}\rho$. For every $u\in[t-2,t-1]$,
+\eqref{eq:bounded-joint} bounds the entropy on each retained set by
+$H_\epsilon+N^{-7}+N^{-8}$. Here
+$H_\epsilon=\chi C_{\rm en}\log(2/\epsilon)$. The logarithm comes from the
+threshold, $C_{\rm en}$ from the single-core comparison, and $\chi$
+from the number of separated probe families. All three are independent of $N$.
+
+For a faithful input \(\rho\), let
+\(F(u)=D(P_{N,u*}\rho\Vert\sigma_N)\).
+Some \(\delta>0\) satisfies \(\rho\geq\delta\sigma_N\);
+positivity and stationarity preserve this floor, so
+\(F'(u)=-\cI_N(P_{N,u*}\rho)\).
+At $\omega=\rho_u$, Proposition~\ref{ent:prop:production} gives
+\[
+ \sum_i\Delta_i(\omega)\leq C_{\mathrm{abs}}\cI_N(\omega),
+ \qquad C_{\mathrm{abs}}=\frac{d^{2(2R+1)}}{g_-}.
+\]
+Average \eqref{eq:bounded-joint} over the offsets in
+\eqref{eq:seam-entropy-assembly} and use this singleton bound at
+$\omega=\rho_u$.
+
+For \(x=\log N\geq1\), we have \(1+r\leq3x^2\) and \(L\geq x^4\).
+Throughout this time interval,
+\begin{equation}\label{eq:entropy-differential}
+\begin{aligned}
+ F(u)+\kappa_NF'(u)&\leq H_\epsilon+3N^{-7},\\
+ \kappa_N&=C_{\mathrm{abs}}\theta_N
+ \leq\frac{K_\kappa}{(\log N)^2},\qquad
+ K_\kappa=3C_{\mathrm{abs}}C_{\mathrm{ch}}.
+\end{aligned}
+\end{equation}
+Multiply the differential inequality by $e^{u/\kappa_N}/\kappa_N$
+and integrate from $t-2$ to $t-1$. The initial entropy contributes
+$e^{-1/\kappa_N}F(t-2)$, and the constant term contributes at most
+$H_\epsilon+3N^{-7}$. Since $F(t-2)\le BN$, this yields
+
+\begin{equation}\label{eq:integrated-past-entropy}
+ F(t-1)\leq H_\epsilon+3N^{-7}+BN e^{-1/\kappa_N}.
+\end{equation}
+The errors sum to at most one for large \(N\), since
+\(1/\kappa_N\geq(\log N)^2/K_\kappa\).
+Choose \(N_{\mathrm{past}}(\epsilon,c_-,c_+)\) above this and all earlier
+thresholds, with \(c_-\log N\geq2\).
+Approximate a singular input by \((1-\delta)\rho+\delta\sigma_N\)
+and pass to the limit by continuity. This gives $F(t-1)\le H_\epsilon+1=E_\epsilon$ for every physical input.
+\end{proof}
+
+\section{Temporal regularity}
+\label{sec:temporal-window}
+For sufficiently large $N$, the hitting times are positive. Between $\tau=t_N(1-\epsilon)$ and $t_N(\epsilon)$ the profile drops by $1-2\epsilon$. The reverse triangle inequality bounds
+this drop by the largest trace distance traveled by a single trajectory
+between the two times. By \eqref{eq:past-entropy}, every trajectory has entropy at most
+$E_\epsilon$ at $\tau-1$. We therefore estimate the distance traveled
+over an interval of length $h$ after one further unit of evolution.
+
+\begin{lem}[Temporal regularity from bounded entropy]\label{lem:temporal-modulus}
+Let $(T_t)_{t\ge0}$ be a finite-dimensional quantum Markov semigroup with
+faithful stationary state $\sigma$ and a KMS self-adjoint, nonpositive
+generator. Write $T_{t,*}$ for its trace adjoint. If $D(\rho\Vert\sigma)\le E$,
+then for every $u>0$, $h\ge0$ and $\lambda>1$,
+\begin{equation*}\tag{III}\label{eq:entropy-temporal-modulus}
+ \tfrac12\|T_{u+h,*}\rho-T_{u,*}\rho\|_1
+ \le 2\sqrt{\frac{E+\log 2}{\log\lambda}}+\frac{h\sqrt\lambda}{2eu}.
+\end{equation*}
+\end{lem}
+\begin{proof}
+Let $Q=(\rho-\lambda\sigma)_+$ and let $\Pi$ be its support projection.
+If $Q\ne0$, the outcome probabilities $p=\Tr(\Pi\rho)$ and
+$q=\Tr(\Pi\sigma)$ satisfy $0<q<1$ and $p>\lambda q$. Binary measurement
+and data processing \cite{MR17} give
+\[
+ E\ge p\log(p/q)+(1-p)\log\frac{1-p}{1-q}\ge p\log\lambda-\log 2.
+\]
+The formula at $p=1$ is read by continuity. Since $\Tr Q=p-\lambda q\le p$
+when $Q\ne0$, in all cases $\Tr Q\le(E+\log 2)/\log\lambda$.
+
+Set $M=\lambda\sigma+Q\ge\rho$ and $K=(\lambda\sigma)^{1/2}M^{-1/2}$.
+Then $K^*K\le I$, and $\omega=K\rho K^*$ satisfies
+$0\le\omega\le KMK^*=\lambda\sigma$ and $\Tr\omega\le1$. By $\rho\le M$
+and the Powers--St{\o}rmer inequality~\cite{PS70},
+\[
+ \|(I-K)\rho^{1/2}\|_2^2\le\|(I-K)M^{1/2}\|_2^2
+ =\|M^{1/2}-(\lambda\sigma)^{1/2}\|_2^2\le\Tr Q.
+\]
+Expanding $\rho-\omega=(I-K)\rho+K\rho(I-K)^*$ and applying
+Schatten Cauchy--Schwarz gives $\|\rho-\omega\|_1\le2\sqrt{\Tr Q}$,
+since $\|\rho^{1/2}\|_2=1$ and $\|K\rho^{1/2}\|_2\le1$.
+
+Write $\omega=\Gamma_\sigma(Y)=\sigma^{1/2}Y\sigma^{1/2}$. Then $0\le Y\le\lambda I$
+and
+\[
+ \|Y\|_\sigma^2=\Tr(\omega Y)\le\lambda\Tr\omega\le\lambda .
+\]
+KMS symmetry gives $T_{t,*}\Gamma_\sigma=\Gamma_\sigma T_t$.
+Schatten H\"older gives $\|\Gamma_\sigma(Z)\|_1\le\|Z\|_\sigma$,
+using $\|\sigma^{1/4}\|_4=1$. Hence the spectral theorem gives
+\[
+ \begin{aligned}
+ \|T_{u+h,*}\omega-T_{u,*}\omega\|_1
+ &\le \|(T_{u+h}-T_u)Y\|_\sigma\\
+ &\le h\sup_{z\ge0}ze^{-uz}\,\|Y\|_\sigma\le\frac{h\sqrt\lambda}{eu},
+ \end{aligned}
+\]
+using $1-e^{-hz}\le hz$. Trace-norm contractivity at both times
+adds at most $2\|\rho-\omega\|_1$ to this estimate for the full trace norm.
+Dividing by two and using the bound on $\Tr Q$ gives \eqref{eq:entropy-temporal-modulus}.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+\subsection{Upper window bound}
+\begin{cor}[Upper bound on the cutoff window]\label{cor:upper-window}
+For every fixed $0<\epsilon<1/2$ there is a constant $C_\epsilon<\infty$, depending only on the fixed model data and $\epsilon$, such that for every $N\ge2$,
+\[
+ t_N(\epsilon)-t_N(1-\epsilon)\le C_\epsilon.
+\]
+\end{cor}
+\begin{proof}
+Fix $0<\epsilon<1/2$ and put $\tau=t_N(1-\epsilon)$ and $h_N=t_N(\epsilon)-\tau$.
+By Corollary~\ref{cor:mixing-scale} and \eqref{eq:known-mixing-upper}, for all
+sufficiently large $N$ we have $\tau\ge2$ and
+\[
+ c_\star\log N\le\tau\le 2\alpha^{-1}\log N.
+\]
+Fix $M_\epsilon$ above the thresholds for these inequalities and
+for Proposition~\ref{thm:past-entropy}, used with the fixed band
+$[c_\star,c_\star+2/\alpha]$ and accuracy $\epsilon$. The profile is
+continuous and nonincreasing by finite-dimensional norm continuity
+and trace contractivity. For $N\ge M_\epsilon$, the entropy
+bound gives $D(\omega_\rho\Vert\sigma_N)\le E_\epsilon$ for every
+physical input, where $\omega_\rho=P_{N,(\tau-1)*}\rho$.
+
+Entropy contraction \eqref{eq:ordinary-contraction} and Pinsker's
+inequality give $d_N(\tau+s)\le\sqrt{E_\epsilon/2}\,e^{-\alpha s/2}$
+for $s\ge0$. Thus $h_N\le\alpha^{-1}\log(E_\epsilon/(2\epsilon^2))$.
+For $2\le N<M_\epsilon$, \eqref{eq:known-mixing-upper} gives
+$h_N\le t_N(\epsilon)\le\alpha^{-1}\log_+(M_\epsilon B/(2\epsilon^2))$.
+\end{proof}
+
+\subsection{Lower window bound}
+\begin{cor}[Lower bound on the cutoff window]\label{cor:lower-window}
+For every fixed $0<\epsilon<1/2$ there is a constant $c_\epsilon>0$, depending only on the fixed model data and $\epsilon$, such that for every $N\ge2$,
+\[
+ t_N(\epsilon)-t_N(1-\epsilon)\ge c_\epsilon.
+\]
+\end{cor}
+\begin{proof}
+Use $\tau$, $h_N$ and the size threshold $M_\epsilon$ from the proof of
+Corollary~\ref{cor:upper-window}, and set $g_\epsilon=1-2\epsilon$.
+For $N\ge M_\epsilon$, each state $\omega_\rho$ at time $\tau-1$
+has relative entropy at most $E_\epsilon$.
+Continuity at the positive hitting times gives $d_N(\tau)=1-\epsilon$
+and $d_N(\tau+h_N)=\epsilon$. By the semigroup law, the states at the
+two thresholds are obtained from $\omega_\rho$ after times $1$ and $1+h_N$.
+Apply Lemma~\ref{lem:temporal-modulus} with $u=1$ and $E=E_\epsilon$,
+using Section~\ref{sec:reversibility} for KMS self-adjointness and nonpositivity.
+The reverse triangle inequality and taking the supremum over physical
+initial states give
+\[
+ \begin{aligned}
+ g_\epsilon
+ &=d_N(\tau)-d_N(\tau+h_N)\\
+ &\le\tfrac12\sup_\rho\|P_{N,(1+h_N)*}\omega_\rho-P_{N,1*}\omega_\rho\|_1\\
+ &\le2\sqrt{\frac{E_\epsilon+\log 2}{\log\lambda}}
+         +\frac{h_N\sqrt\lambda}{2e}.
+ \end{aligned}
+\]
+Choose $\log\lambda=16(E_\epsilon+\log 2)/g_\epsilon^2$ so that the
+first term is $g_\epsilon/2$. It follows that
+\begin{equation}\label{eq:large-volume-lower-window}
+ h_N\ge e\,g_\epsilon\exp\!\left[-\frac{8(E_\epsilon+\log 2)}{g_\epsilon^2}\right].
+\end{equation}
+For $2\le N<M_\epsilon$, the row bound \eqref{loc:eq:row-bound} and integration of the state
+equation make $d_N$ $Ng_+$-Lipschitz.
+A pure eigenstate at the least Gibbs eigenvalue gives
+$d_N(0)\ge1-d^{-N}\ge1/2$. Hence $d_N(\tau+h_N)=\epsilon$ and
+$d_N(\tau)-\epsilon\ge g_\epsilon/2$, including when $\tau=0$.
+It follows that $h_N\ge g_\epsilon/(2g_+M_\epsilon)$.
+\end{proof}
+
+\subsection{Cutoff}
+\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+Corollaries~\ref{cor:mixing-scale}, \ref{cor:upper-window} and \ref{cor:lower-window} give the mixing and window bounds.
+At accuracy $1/2$, the mixing lower bound and \eqref{eq:known-mixing-upper}
+give $m_N=\Theta(\log N)$.
+For fixed \(\epsilon\in(0,1)\), choose
+\(0<\delta<\min\{\epsilon,1-\epsilon,1/2\}\).
+Both \(t_N(\epsilon)\) and \(m_N\) lie in
+\([t_N(1-\delta),t_N(\delta)]\), so the upper window gives
+\[
+ \abs{t_N(\epsilon)-m_N}\leq C_{\delta},
+ \qquad t_N(\epsilon)=m_N+O_\epsilon(1).
+\]
+For fixed \(\zeta\in(0,1)\), eventually
+\(\zeta m_N>C_{\delta}\), hence
+\((1-\zeta)m_N<t_N(\epsilon)<(1+\zeta)m_N\).
+The first-hitting property gives
+\[
+ \liminf_{N\to\infty}d_N((1-\zeta)m_N)\geq \epsilon,\qquad
+ \limsup_{N\to\infty}d_N((1+\zeta)m_N)\leq \epsilon.
+\]
+Letting \(\epsilon\uparrow1\) and \(\epsilon\downarrow0\), respectively, and using
+\(0\leq d_N\leq1\) proves \eqref{eq:cutoff-limits}.
+Unitary invariance in \eqref{eq:interaction-picture} gives the same profile with the Hamiltonian term.
+\end{proof}
+
+\begin{thebibliography}{\hspace{4em}}
+
+\bibitem[Aud07]{Audenaert2007}
+K.~M.~R. Audenaert, \emph{A sharp continuity estimate for the von Neumann entropy},
+J. Phys. A \textbf{40} (2007), 8127--8136.
+\href{https://doi.org/10.1088/1751-8113/40/28/S18}{doi:\nolinkurl{10.1088/1751-8113/40/28/S18}}.
+
+\bibitem[CL14]{CL14}
+Eric A. Carlen and Elliott H. Lieb,
+\emph{Remainder Terms for Some Quantum Entropy Inequalities},
+Journal of Mathematical Physics \textbf{55}, 042201 (2014).
+\href{https://doi.org/10.1063/1.4871575}{doi:\nolinkurl{10.1063/1.4871575}}.
+\href{https://arxiv.org/abs/1402.3840v2}{arXiv:\nolinkurl{1402.3840v2}}.
+
+\bibitem[Choi75]{Choi75}
+Man-Duen Choi,
+\emph{Completely positive linear maps on complex matrices},
+Linear Algebra and its Applications \textbf{10}(3), 285--290 (1975).
+\href{https://doi.org/10.1016/0024-3795(75)90075-0}{doi:\nolinkurl{10.1016/0024-3795(75)90075-0}}.
+
+\bibitem[Davies74]{Davies74}
+E. B. Davies,
+\emph{Markovian master equations},
+Communications in Mathematical Physics \textbf{39}, 91--110 (1974).
+\href{https://doi.org/10.1007/BF01608389}{doi:\nolinkurl{10.1007/BF01608389}}.
+
+\bibitem[GGW26]{GGW26}
+Li Gao, Jingyu Guo, and Sihao Wang,
+\emph{Complete Modified Logarithmic Sobolev Inequalities for One-Dimensional Quantum Spin Chain},
+\href{https://arxiv.org/abs/2610.28600v1}{arXiv:\nolinkurl{2610.28600v1}} (2026).
+
+\bibitem[GKS76]{GKS76}
+Vittorio Gorini, Andrzej Kossakowski, and E. C. G. Sudarshan.
+Completely positive dynamical semigroups of $N$-level systems.
+\emph{Journal of Mathematical Physics}, 17:821--825, 1976.
+\href{https://doi.org/10.1063/1.522979}{\nolinkurl{doi:10.1063/1.522979}}.
+
+\bibitem[HSR03]{HSR03}
+Michael Horodecki, Peter W. Shor, and Mary Beth Ruskai,
+\emph{Entanglement Breaking Channels},
+Reviews in Mathematical Physics \textbf{15}, 629--641 (2003).
+\href{https://doi.org/10.1142/S0129055X03001709}{doi:\nolinkurl{10.1142/S0129055X03001709}}.
+\href{https://arxiv.org/abs/quant-ph/0302031v2}{arXiv:\nolinkurl{quant-ph/0302031v2}}.
+
+\bibitem[KB16]{KB16}
+Michael J. Kastoryano and Fernando G. S. L. Brand\~ao,
+\emph{Quantum Gibbs Samplers: The Commuting Case},
+Communications in Mathematical Physics \textbf{344}(3), 915--957 (2016).
+\href{https://doi.org/10.1007/s00220-016-2641-8}{doi:\nolinkurl{10.1007/s00220-016-2641-8}}.
+\href{https://arxiv.org/abs/1409.3435}{arXiv:\nolinkurl{1409.3435}}.
+
+\bibitem[KRW12]{KRW12}
+Michael J. Kastoryano, David Reeb, and Michael M. Wolf,
+\emph{A Cutoff Phenomenon for Quantum Markov Chains},
+Journal of Physics A: Mathematical and Theoretical \textbf{45}, 075307 (2012).
+\href{https://doi.org/10.1088/1751-8113/45/7/075307}{doi:\nolinkurl{10.1088/1751-8113/45/7/075307}}.
+\href{https://arxiv.org/abs/1111.2123v2}{arXiv:\nolinkurl{1111.2123v2}}.
+
+\bibitem[KK25]{KK25}
+Yusuke Kimura and Tomotaka Kuwahara,
+\emph{Clustering Theorem in 1D Long-Range Interacting Systems at Arbitrary Temperatures},
+Communications in Mathematical Physics \textbf{406}, article 65 (2025).
+\href{https://doi.org/10.1007/s00220-025-05242-4}{doi:\nolinkurl{10.1007/s00220-025-05242-4}}.
+\href{https://arxiv.org/abs/2403.11431}{arXiv:\nolinkurl{2403.11431}}.
+
+\bibitem[KACR25]{KACR25}
+Jan Kochanowski, \'Alvaro M. Alhambra, \'Angela Capel, and Cambyse Rouz\'e,
+\emph{Rapid Thermalization of Dissipative Many-Body Dynamics of Commuting Hamiltonians},
+Communications in Mathematical Physics \textbf{406}, article 176 (2025).
+\href{https://doi.org/10.1007/s00220-025-05353-y}{doi:\nolinkurl{10.1007/s00220-025-05353-y}}.
+\href{https://arxiv.org/abs/2404.16780}{arXiv:\nolinkurl{2404.16780}}.
+
+\bibitem[LR73]{LR73}
+Elliott H. Lieb and Mary Beth Ruskai,
+\emph{Proof of the strong subadditivity of quantum-mechanical entropy},
+Journal of Mathematical Physics \textbf{14}(12), 1938--1941 (1973).
+\href{https://doi.org/10.1063/1.1666274}{doi:\nolinkurl{10.1063/1.1666274}}.
+
+\bibitem[Lin76]{Lindblad76}
+G\"oran Lindblad.
+On the generators of quantum dynamical semigroups.
+\emph{Communications in Mathematical Physics}, 48:119--130, 1976.
+\href{https://doi.org/10.1007/BF01608499}{\nolinkurl{doi:10.1007/BF01608499}}.
+
+\bibitem[MDS+13]{MDSFT13}
+M.~M{\"u}ller-Lennert, F.~Dupuis, O.~Szehr, S.~Fehr, and M.~Tomamichel,
+\emph{On quantum {R{\'e}nyi} entropies: a new generalization and some properties},
+J. Math. Phys. \textbf{54} (2013), 122203.
+\href{https://doi.org/10.1063/1.4838856}{doi:\nolinkurl{10.1063/1.4838856}}.
+
+\bibitem[MR17]{MR17}
+Alexander M\"uller-Hermes and David Reeb,
+\emph{Monotonicity of the Quantum Relative Entropy Under Positive Maps},
+Annales Henri Poincar\'e \textbf{18}, 1777--1788 (2017).
+\href{https://doi.org/10.1007/s00023-017-0550-9}{doi:\nolinkurl{10.1007/s00023-017-0550-9}}.
+\href{https://arxiv.org/abs/1512.06117}{arXiv:\nolinkurl{1512.06117}}.
+
+\bibitem[PS70]{PS70}
+Robert T. Powers and Erling St{\o}rmer,
+\emph{Free states of the canonical anticommutation relations},
+Communications in Mathematical Physics \textbf{16}, 1--33 (1970).
+\href{https://doi.org/10.1007/BF01645492}{doi:\nolinkurl{10.1007/BF01645492}}.
+
+\bibitem[Sho02]{Shor02}
+Peter W. Shor,
+\emph{Additivity of the Classical Capacity of Entanglement-Breaking Quantum Channels},
+Journal of Mathematical Physics \textbf{43}, 4334--4340 (2002).
+\href{https://doi.org/10.1063/1.1498000}{doi:\nolinkurl{10.1063/1.1498000}}.
+\href{https://arxiv.org/abs/quant-ph/0201149}{arXiv:\nolinkurl{quant-ph/0201149}}.
+
+\bibitem[Sti55]{Stinespring55}
+W.~F. Stinespring, \emph{Positive functions on $C^*$-algebras},
+Proc. Amer. Math. Soc. \textbf{6} (1955), 211--216,
+\href{https://doi.org/10.2307/2032342}{doi:\nolinkurl{10.2307/2032342}}.
+
+\bibitem[Uhl76]{Uhl76}
+A.~Uhlmann, \emph{The ``transition probability'' in the state space of a
+  $*$-algebra}, Rep. Math. Phys. \textbf{9} (1976), 273--279,
+  \href{https://doi.org/10.1016/0034-4877(76)90060-4}{doi:\nolinkurl{10.1016/0034-4877(76)90060-4}}.
+
+\end{thebibliography}
+\end{document}

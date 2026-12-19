@@ -1,0 +1,144 @@
+\documentclass[12pt,reqno,letterpaper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,etoolbox}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{linktoc=all,bookmarksopen=true,bookmarksnumbered=true,
+  pdfauthor={Jingyu Guo, Sihao Wang},
+  pdftitle={Proof guide: Cutoff for Davies dynamics on commuting spin chains}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Aff}{Aff}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[One-dimensional Davies cutoff]{Cutoff for Davies dynamics on commuting spin chains\\[3pt]\normalfont\small Proof guide}
+\author[Curated by Jingyu Guo $\cdot$ Sihao Wang]{\textit{Curated by}~Jingyu Guo\enspace$\cdot$\enspace Sihao Wang}
+\date{}\thanks{\textbf{AI statement.} The authors used GPT-6.1 in this work.}
+\definecolor{ink}{RGB}{14,73,105}
+% The destination page in a remote PDF action is zero-based.
+\newcommand{\proofpage}[2]{\mbox{\color{ink}\small
+\ifdefined\XeTeXversion
+\special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /GoToR /F (002-1d-davies-raw-draft.pdf) /D [\number\numexpr#1-1\relax\space /Fit] >> >>}#2, p.~#1\special{pdf:eann}%
+\else\href{002-1d-davies-raw-draft.pdf}{#2, p.~#1}\fi}}
+\begin{document}
+\maketitle
+
+
+\noindent\textbf{Main result.}\hfill\proofpage{2}{Theorem 1.1}\par
+Restrict one fixed finite-range commuting potential to open chains of $N$ sites. Use a complete onsite basis, unit clocks and detailed-balance rates in $[g_-,g_+]$ at fixed $\beta>0$. Adding $i[H_N,\cdot]$ leaves the profile unchanged.
+For the Gibbs state $\sigma$ and state evolution $P_{t,*}$ of \proofpage{1}{Section 1.1}, write
+\[
+ d_N(t)=\tfrac12\max_\rho\|P_{t,*}\rho-\sigma\|_1,\quad
+ t_N(\epsilon)=\inf\{t\ge0:d_N(t)\le\epsilon\},\quad m_N=t_N(1/2).
+\]
+The maximum includes all physical states. For fixed $0<\epsilon<1/2$,
+\[
+ m_N=\Theta(\log N),\qquad
+ 0<c_\epsilon\le t_N(\epsilon)-t_N(1-\epsilon)\le C_\epsilon<\infty .
+\]
+The window bounds hold for $N\ge 2$. For each fixed $0<\zeta<1$,
+\[
+ d_N((1-\zeta)m_N)\to1,\qquad d_N((1+\zeta)m_N)\to0.
+\]
+\par\bigskip
+\noindent\textbf{Three inequalities}\par
+\par\medskip
+\noindent\emph{Logarithmic lower bound.}\hfill\proofpage{4}{Proposition 2.1}\par
+With range $R$, incident bound $J_0=2^{2R}J$ and site dimension $d$, for large $N$,
+\begin{equation*}
+ d_N(c_\star\log N)\ge 1-C_\star\frac{\log N}{\sqrt N},\quad
+ c_\star=\frac{e^{-2\beta J_0}}{32d\,g_+(2R+1)}.\tag{I}
+\end{equation*}
+\par\bigskip
+\noindent\emph{Entropy one unit before the threshold.}\hfill\proofpage{28}{Proposition 5.4}\par
+Fix $0<c\le C<\infty$ and $0<\epsilon<1$. For large $N$ and $c\log N\le t\le C\log N$,
+\begin{equation*}
+ d_N(t)\le1-\epsilon\quad\Longrightarrow\quad
+ \sup_\rho D(P_{t-1,*}\rho\Vert\sigma)\le E_\epsilon.\tag{II}
+\end{equation*}
+One may take $E_\epsilon=1+K\log(2/\epsilon)$ with $K$ depending only on the band and model.
+\par\bigskip
+\noindent\emph{Temporal regularity.}\hfill\proofpage{29}{Lemma 6.1}\par
+For the KMS-symmetric semigroup, $D(\rho\Vert\sigma)\le E$, $u>0$, $h\ge0$ and $\lambda>1$ imply
+\begin{equation*}
+ \tfrac12\|P_{u+h,*}\rho-P_{u,*}\rho\|_1
+ \le 2\sqrt{\frac{E+\log2}{\log\lambda}}+\frac{h\sqrt\lambda}{2eu}.\tag{III}
+\end{equation*}
+\newpage
+\noindent\textbf{From the three estimates to cutoff}\hfill\proofpage{30}{Proof of Theorem 1.1}\par
+\par\bigskip
+\noindent\textbf{Mixing time.}
+The local Davies rows give a lower bound on the surviving onsite signal. A joint measurement on separated intervals amplifies it to (I). Thus each fixed crossing is at least of order $\log N$.
+Entropy contraction in \proofpage{4}{Eq. (2.8)} gives
+\[
+ D(P_{t,*}\rho\Vert\sigma)\le e^{-\alpha t}D(\rho\Vert\sigma)\le BNe^{-\alpha t}.
+\]
+The Gibbs eigenvalue floor gives $B=\log d+2\beta J_0$. Pinsker's inequality gives the matching logarithmic upper bound.
+
+\par\bigskip
+\noindent\textbf{Why (II) holds.} Fix $0<\epsilon<1/2$ and put $\tau=t_N(1-\epsilon)$.
+A later test on a larger interval detects the slow modes of the earlier core. The joint test bounds the sum of the resulting losses. For commuting interactions the Gibbs logarithms cancel exactly across separated gaps. The remaining single-site losses are controlled by entropy production.
+
+\par\medskip
+\noindent\textbf{Window upper bound.}
+Write
+\[
+ h_N=t_N(\epsilon)-\tau,\qquad \omega_\rho=P_{\tau-1,*}\rho.
+\]
+For large $N$, (II) bounds the relative entropy of every $\omega_\rho$ by $E_\epsilon$. Starting from $\omega_\rho$
+and evolving for $1+s$ units gives
+\[
+ d_N(\tau+s)\le\sqrt{E_\epsilon/2}\,e^{-\alpha(1+s)/2} .
+\]
+A fixed $s$ gives $h_N\le C_\epsilon$.
+
+\par\medskip
+\noindent\textbf{Window lower bound.}
+Choose $\rho$ attaining $d_N(\tau)=1-\epsilon$.
+The same trajectory has distance at most $\epsilon$ at $\tau+h_N$.
+It must therefore travel at least $g=1-2\epsilon$ in trace distance.
+Since (II) applies one unit before $\tau$, we may use (III) with
+$u=1$ and initial state $\omega_\rho$:
+\[
+ g\le\tfrac12\|P_{1+h_N,*}\omega_\rho-P_{1,*}\omega_\rho\|_1
+ \le 2\sqrt{\frac{E_\epsilon+\log2}{\log\lambda}}+
+       \frac{h_N\sqrt\lambda}{2e}.
+\]
+Choose $\log\lambda=16(E_\epsilon+\log2)/g^2$. The first term equals $g/2$,
+so $h_N\ge eg/\sqrt\lambda>0$ for large $N$.
+
+\par\medskip
+\noindent\textbf{Small volumes.}
+For the remaining $N$, the row norm bounds give a common Lipschitz constant for $d_N$. Since $d_N(0)\ge1/2$, the drop across the window is at least $g/2$ even if $\tau=0$. Entropy contraction gives a common upper bound.
+
+\medskip
+\noindent\textbf{Cutoff.}
+For any $0<\epsilon<1$, put $\delta=\min\{\epsilon,1-\epsilon,1/4\}$.
+Both $t_N(\epsilon)$ and $m_N$ lie in the window with endpoints
+$t_N(1-\delta)$ and $t_N(\delta)$. Thus
+\[
+ |t_N(\epsilon)-m_N|\le C_\delta,\qquad
+ \frac{t_N(\epsilon)}{m_N}\longrightarrow1 .
+\]
+Monotonicity gives the two limits on page 1.
+
+\vfill
+\noindent\proofpage{1}{Full proof}\hfill
+\proofpage{17}{Local entropy and affinity}\hfill \proofpage{22}{Joint entropy}
+\end{document}
