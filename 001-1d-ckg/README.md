@@ -1,6 +1,6 @@
 # 001 · 1D CKG · Noncommuting
 
-Li Gao · *Curated by* Jingyu Guo · Sihao Wang
+*Curated by* Li Gao · Jingyu Guo · Sihao Wang
 
 [Proof guide · 2 pages](001-1d-ckg-proof-guide.pdf) · [Full proof · Raw draft · 33 pages](001-1d-ckg-raw-draft.pdf) · [All projects](../README.md)
 
