@@ -39,3 +39,23 @@ tectonic 001-1d-ckg-proof-guide.tex
 ```
 
 **AI statement.** The authors used GPT-6.1 in this work. The manuscript also acknowledges the Danus system.
+
+## Lean 4
+
+[ZIP · 100 modules](001-1d-ckg-lean.zip) · [Theorem signatures and axiom audit](Lean-audit.txt)
+
+The main entry point is `CKGCutoff.Article.main`. The formal result uses explicit mathematical inputs. Applications must supply the following data.
+
+Finite-dimensional background, locality and literature inputs including GGW mixing.
+
+Extract the archive and open `001-1d-ckg/Lean/`. The archive contains the sources, a dependency manifest, a theorem index, build records and an audit driver. The manifest pins dependency revisions. Lake retrieves the packages separately.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The default targets passed an incremental build with Lean 4.19.0. The audit covered all 100 local proof modules. Its axiom check does not discharge the hypotheses shown in the signatures.
+
+Archive SHA-256 | `7e05bfbd35e3ce33a4e8260261a81901ef2d5295e8558f4891e67f8431ae2dab`

@@ -1,0 +1,36 @@
+Excluded 429 unsafe code-generation axiom entries. No local kernel axioms.
+Audited 100 modules, 10882 safe declarations, 6548 theorems (including generated declarations).
+Axioms in the transitive dependencies: [propext, Quot.sound, Classical.choice]
+CKGCutoff.Article.three_bounds (b : CKGCutoff.Sector.Background) (l : CKGCutoff.Article.LiteratureData) {β J : ℝ}
+  {d r : ℕ} (hb : 0 < β) (hd : 2 ≤ d) (hr : 1 ≤ r) (hj : 0 ≤ J) :
+  CKGCutoff.LogarithmicMixingLower β d r J ∧ CKGCutoff.UniformUpperWindow β d r J ∧ CKGCutoff.UniformLowerWindow β d r J
+'CKGCutoff.Article.three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CKGCutoff.Article.main (b : CKGCutoff.Sector.Background) (l : CKGCutoff.Article.LiteratureData) :
+  CKGCutoff.repository_statement
+'CKGCutoff.Article.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+CKGCutoff.CompleteLocality.proposition_3_3 {d r : ℕ} {β J : ℝ} (lit : CKGCutoff.ArakiInput d r J) (hb : 0 < β)
+  (hd : 0 < d) (basis : CKGCutoff.CompleteLocality.Tensors d) (hj : 0 ≤ J) :
+  ∃ B b v,
+    0 < B ∧
+      0 < b ∧
+        0 ≤ v ∧
+          ∀ {N : ℕ} (C : CKGCutoff.Chain d r J N) (U : CKGCutoff.Rate) (y : Fin d),
+            let L := CKGCutoff.localEvolution lit hb hd C U y;
+            (∀ (V : Finset (Fin N)), CKGCutoff.OnRegion y V ⇑(L V) ∧ CKGCutoff.Contractive (L V)) ∧
+              (∀ (m : ℕ) (V : Fin m → Finset (Fin N)),
+                  (∀ (i j : Fin m), i ≠ j → CKGCutoff.siteSeparated C.geometry (V i) (V j) 2) →
+                    ∀ (A : CKGCutoff.SquareMatrix (CKGCutoff.Configuration d N)),
+                      (L (CKGCutoff.siteUnion V)) A = ∑ j, (L (V j)) A) ∧
+                ∀ (S V : Finset (Fin N)) (l : ℕ),
+                  S.Nonempty →
+                    1 ≤ l →
+                      CKGCutoff.siteSeparated C.geometry S Vᶜ l →
+                        ∀ (R : Type) [inst : Fintype R] [inst_1 : DecidableEq R]
+                          (P : CKGCutoff.Op (R × CKGCutoff.LocalConfiguration d S)) (t : ℝ),
+                          0 ≤ t →
+                            let O := CKGCutoff.embedObservableWithReference S P;
+                            CKGCutoff.opLen
+                                (CKGCutoff.amplifyObservableMap (CKGCutoff.physicalObservableSemigroup β C U t) O -
+                                  CKGCutoff.amplifyObservableMap (⇑(CKGCutoff.evolve (L V) t)) O) ≤
+                              B * ↑S.card * t * Real.exp (v * t - b * ↑l) * CKGCutoff.opLen P
+'CKGCutoff.CompleteLocality.proposition_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
