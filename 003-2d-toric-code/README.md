@@ -1,6 +1,6 @@
 # 003 · 2D Davies · Toric code
 
-Li Gao · *Curated by* Jingyu Guo · Cambyse Rouzé · Sebastian Stengele
+*Curated by* Li Gao · Jingyu Guo · Cambyse Rouzé · Sebastian Stengele
 
 [Proof guide · 2 pages](003-2d-toric-code-proof-guide.pdf) · [Full proof · Raw draft · 26 pages](003-2d-toric-code-raw-draft.pdf) · [All projects](../README.md)
 
