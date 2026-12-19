@@ -39,3 +39,23 @@ tectonic 002-1d-davies-proof-guide.tex
 ```
 
 **AI statement.** The authors used GPT-6.1 in this work.
+
+## Lean 4
+
+[ZIP · 132 modules](002-1d-davies-lean.zip) · [Theorem signatures and axiom audit](Lean-audit.txt)
+
+The main entry point is `Cutoff.Davies.Hamiltonian.cutoff`. The formal result uses explicit mathematical inputs. Applications must supply the following data.
+
+A commuting family, analytic inputs, common entropy decay and Pinsker bounds.
+
+Extract the archive and open `002-1d-davies/Lean/`. The archive contains the sources, a dependency manifest, a theorem index, build records and an audit driver. The manifest pins dependency revisions. Lake retrieves the packages separately.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The default targets passed an incremental build with Lean 4.19.0. The audit covered all 132 local proof modules. Its axiom check does not discharge the hypotheses shown in the signatures.
+
+Archive SHA-256 | `837c83b6edc4129b321f3248f4953cd6de9d254617183c97c0b793b8005198dd`

@@ -1,0 +1,17 @@
+Excluded 457 unsafe code-generation axiom entries. No local kernel axioms.
+Audited 132 modules, 11964 safe declarations, 7337 theorems (including generated declarations).
+Axioms in the transitive dependencies: [propext, Quot.sound, Classical.choice]
+Cutoff.Davies.Main.main {d R : ℕ} {β J gmin gmax α : ℝ} (b : Cutoff.Davies.Past.Inputs β J d R) (hd : 2 ≤ d)
+  (hb : 0 < β) (hj : 0 ≤ J) (hg : 0 < gmin) (hG : 0 < gmax) (ha : 0 < α)
+  (F : (n : ℕ) → Cutoff.Davies.Model β J gmin gmax d R (n + 2)) (dec : ∀ (n : ℕ), Cutoff.Davies.OrdinaryDecay (F n) α)
+  (pin : ∀ (n : ℕ), Cutoff.Davies.Pinsker (F n)) :
+  Cutoff.Davies.Main.Conclusion (fun n => Cutoff.Davies.profile (F n)) (Cutoff.Davies.coefficient β J gmax d R) (2 / α)
+'Cutoff.Davies.Main.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cutoff.Davies.Hamiltonian.cutoff {d R : ℕ} {β J gmin gmax α : ℝ} (b : Cutoff.Davies.Past.Inputs β J d R) (hd : 2 ≤ d)
+  (hb : 0 < β) (hj : 0 ≤ J) (hg : 0 < gmin) (hG : 0 < gmax) (ha : 0 < α)
+  (F : (n : ℕ) → Cutoff.Davies.Model β J gmin gmax d R (n + 2)) (dec : ∀ (n : ℕ), Cutoff.Davies.OrdinaryDecay (F n) α)
+  (pin : ∀ (n : ℕ), Cutoff.Davies.Pinsker (F n)) :
+  Cutoff.Davies.Main.Conclusion
+    (fun n => Cutoff.distance (Cutoff.Davies.σ (F n)) (Cutoff.Davies.Hamiltonian.physical (F n)))
+    (Cutoff.Davies.coefficient β J gmax d R) (2 / α)
+'Cutoff.Davies.Hamiltonian.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
