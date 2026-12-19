@@ -1,0 +1,142 @@
+\documentclass[12pt,reqno,letterpaper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,etoolbox}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{linktoc=all,bookmarksopen=true,bookmarksnumbered=true,
+  pdfauthor={Li Gao, Jingyu Guo, et al.},
+  pdftitle={Proof guide: Cutoff for high-temperature CKG dynamics in higher dimensions}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Aff}{Aff}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[High-temperature CKG cutoff]{Cutoff for high-temperature CKG dynamics\\in higher dimensions\\[3pt]\normalfont\small Proof guide}
+\author[Li Gao $\cdot$ Curated by Jingyu Guo $\cdot$ et al.]{Li Gao\enspace$\cdot$\enspace \textit{Curated by}~Jingyu Guo\enspace$\cdot$\enspace et al.}
+\date{}\thanks{\textbf{AI statement.} The original Pharos run used GPT-6.1 Sol. GPT-6.2 Sol was used in manuscript preparation.}
+\definecolor{ink}{RGB}{14,73,105}
+% The destination page in a remote PDF action is zero-based.
+\newcommand{\proofpage}[2]{\mbox{\color{ink}\small
+\ifdefined\XeTeXversion
+\special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /GoToR /F (004-high-temperature-ckg-raw-draft.pdf) /D [\number\numexpr#1-1\relax\space /Fit] >> >>}#2, p.~#1\special{pdf:eann}%
+\else\href{004-high-temperature-ckg-raw-draft.pdf}{#2, p.~#1}\fi}}
+\begin{document}
+\maketitle
+
+
+\noindent\textbf{Main result.}\hfill\proofpage{2}{Theorem 1.1}\par
+On a rectangular box of $N$ sites in dimension $D\ge2$, use the Gaussian CKG sampler with unit clocks and complete onsite proposals. For range $r_0$, local dimension $d$ and incident norm bound $J_0$, require $\beta J_0\le\theta_0(D,d,r_0)$. The interactions may be noncommuting.
+For the Gibbs state $\sigma$ and state evolution $T_{t,*}$ of \proofpage{1}{Section 1.1}, write
+\[
+ d_N(t)=\tfrac12\max_\rho\|T_{t,*}\rho-\sigma\|_1,\quad
+ t_N(\epsilon)=\inf\{t\ge0:d_N(t)\le\epsilon\},\quad m_N=t_N(1/2).
+\]
+The maximum includes all physical states. For fixed $0<\epsilon<1/2$,
+\[
+ m_N=\Theta(\log N),\qquad
+ 0<c_\epsilon\le t_N(\epsilon)-t_N(1-\epsilon)\le C_\epsilon<\infty .
+\]
+The window bounds hold for $N\ge 1$. For each fixed $0<\zeta<1$,
+\[
+ d_N((1-\zeta)m_N)\to1,\qquad d_N((1+\zeta)m_N)\to0.
+\]
+\par\bigskip
+\noindent\textbf{Three inequalities}\par
+\par\medskip
+\noindent\emph{Logarithmic lower bound.}\hfill\proofpage{20}{Proposition 3.6}\par
+For some $c_m,C_*>0$ and all sufficiently large $N$, uniformly in the side lengths,
+\begin{equation*}
+ d_N(c_m\log N)\ge 1-C_*(\log N)^{D/3}N^{-1/6}.\tag{I}
+\end{equation*}
+\par\bigskip
+\noindent\emph{Entropy one unit before the threshold.}\hfill\proofpage{47}{Theorem 6.7}\par
+Fix $0<\epsilon<1/2$ and let $\tau=t_N(1-\epsilon)$. For large $N$,
+\begin{equation*}
+ \sup_\rho D(T_{\tau-1,*}\rho\Vert\sigma)\le E_\epsilon.\tag{II}
+\end{equation*}
+The temperature threshold is independent of $\epsilon$.
+\par\bigskip
+\noindent\emph{Temporal regularity.}\hfill\proofpage{47}{Lemma 7.1}\par
+For the KMS-symmetric semigroup, $D(\rho\Vert\sigma)\le E$, $u>0$, $h\ge0$ and $\lambda>1$ imply
+\begin{equation*}
+ \tfrac12\|T_{u+h,*}\rho-T_{u,*}\rho\|_1
+ \le 2\sqrt{\frac{E+\log2}{\log\lambda}}+\frac{h\sqrt\lambda}{2eu}.\tag{III}
+\end{equation*}
+\newpage
+\noindent\textbf{From the three estimates to cutoff}\hfill\proofpage{48}{Proof of Theorem 1.1}\par
+\par\bigskip
+\noindent\textbf{Mixing time.}
+Pack disjoint rectangles and encode bits in persistent onsite signals. One decoded word has small Gibbs probability, which gives (I). Thus each fixed crossing is at least of order $\log N$.
+Entropy contraction in \proofpage{18}{Theorem 3.4} gives
+\[
+ D(T_{t,*}\rho\Vert\sigma)\le e^{-\alpha t}D(\rho\Vert\sigma)\le BNe^{-\alpha t}.
+\]
+The Gibbs eigenvalue floor gives $B=\log d+2\theta_0$. Pinsker's inequality gives the matching logarithmic upper bound.
+
+\par\bigskip
+\noindent\textbf{Why (II) holds.} Fix $0<\epsilon<1/2$ and put $\tau=t_N(1-\epsilon)$.
+A local preparation converts earlier entropy into later affinity loss. A fixed coloring bounds the joint entropy on retained cores. Averaging over translated layouts gives $F+a_NF'\le B_\epsilon+o(1)$ for the full entropy, with $a_N\log N\to0$. Integration on $[\tau-2,\tau-1]$ removes the initial $O(N)$ cost.
+
+\par\medskip
+\noindent\textbf{Window upper bound.}
+Write
+\[
+ h_N=t_N(\epsilon)-\tau,\qquad \omega_\rho=T_{\tau-1,*}\rho.
+\]
+For large $N$, (II) bounds the relative entropy of every $\omega_\rho$ by $E_\epsilon$. Starting from $\omega_\rho$
+and evolving for $1+s$ units gives
+\[
+ d_N(\tau+s)\le\sqrt{E_\epsilon/2}\,e^{-\alpha(1+s)/2} .
+\]
+A fixed $s$ gives $h_N\le C_\epsilon$.
+
+\par\medskip
+\noindent\textbf{Window lower bound.}
+Choose $\rho$ attaining $d_N(\tau)=1-\epsilon$.
+The same trajectory has distance at most $\epsilon$ at $\tau+h_N$.
+It must therefore travel at least $g=1-2\epsilon$ in trace distance.
+Since (II) applies one unit before $\tau$, we may use (III) with
+$u=1$ and initial state $\omega_\rho$:
+\[
+ g\le\tfrac12\|T_{1+h_N,*}\omega_\rho-T_{1,*}\omega_\rho\|_1
+ \le 2\sqrt{\frac{E_\epsilon+\log2}{\log\lambda}}+
+       \frac{h_N\sqrt\lambda}{2e}.
+\]
+Choose $\log\lambda=16(E_\epsilon+\log2)/g^2$. The first term equals $g/2$,
+so $h_N\ge eg/\sqrt\lambda>0$ for large $N$.
+
+\par\medskip
+\noindent\textbf{Small volumes.}
+For the remaining $N$, the row norm bounds give a common Lipschitz constant for $d_N$. Since $d_N(0)\ge1/2$, the drop across the window is at least $g/2$ even if $\tau=0$. Entropy contraction gives a common upper bound.
+
+\medskip
+\noindent\textbf{Cutoff.}
+For any $0<\epsilon<1$, put $\delta=\min\{\epsilon,1-\epsilon,1/4\}$.
+Both $t_N(\epsilon)$ and $m_N$ lie in the window with endpoints
+$t_N(1-\delta)$ and $t_N(\delta)$. Thus
+\[
+ |t_N(\epsilon)-m_N|\le C_\delta,\qquad
+ \frac{t_N(\epsilon)}{m_N}\longrightarrow1 .
+\]
+Monotonicity gives the two limits on page 1.
+
+\vfill
+\noindent\proofpage{1}{Full proof}\hfill
+\proofpage{30}{Local entropy and affinity}\hfill \proofpage{34}{Joint entropy}
+\end{document}
