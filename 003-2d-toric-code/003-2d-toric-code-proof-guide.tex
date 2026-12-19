@@ -1,0 +1,155 @@
+\documentclass[12pt,reqno,letterpaper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,etoolbox}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{linktoc=all,bookmarksopen=true,bookmarksnumbered=true,
+  pdfauthor={Li Gao, Jingyu Guo, Cambyse Rouzé, Sebastian Stengele},
+  pdftitle={Proof guide: Cutoff for two-dimensional toric-code Davies dynamics}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Aff}{Aff}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[Toric-code Davies cutoff]{Cutoff for two-dimensional toric-code Davies dynamics\\[3pt]\normalfont\small Proof guide}
+\author[Li Gao $\cdot$ Curated by Jingyu Guo $\cdot$ Cambyse Rouz\'e $\cdot$ Sebastian Stengele]{Li Gao\enspace$\cdot$\enspace \textit{Curated by}~Jingyu Guo\enspace$\cdot$\enspace Cambyse Rouz\'e\enspace$\cdot$\enspace Sebastian Stengele}
+\date{}\thanks{\textbf{AI statement.} The authors used GPT-6.2 Sol in this work.}
+\definecolor{ink}{RGB}{14,73,105}
+% The destination page in a remote PDF action is zero-based.
+\newcommand{\proofpage}[2]{\mbox{\color{ink}\small
+\ifdefined\XeTeXversion
+\special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /GoToR /F (003-2d-toric-code-raw-draft.pdf) /D [\number\numexpr#1-1\relax\space /Fit] >> >>}#2, p.~#1\special{pdf:eann}%
+\else\href{003-2d-toric-code-raw-draft.pdf}{#2, p.~#1}\fi}}
+\begin{document}
+\maketitle
+
+
+\noindent\textbf{Main result.}\hfill\proofpage{2}{Theorem 1.1}\par
+Consider the rectangular toric code on $N$ retained edge qubits, with unit-weight
+local $X,Z$ Davies couplings, fixed $0<\beta<\infty$ and detailed-balance
+rates in $[g_-,g_+]\subset(0,\infty)$. The bounds are uniform in the side lengths
+and admissible boundary modifications of \proofpage{1}{Section 1.1}.
+
+For the Gibbs state $\sigma$ and evolution $P_{t,*}$, put
+\[
+ d_N(t)=\tfrac12\max_\rho\|P_{t,*}\rho-\sigma\|_1,\quad
+ t_N(\epsilon)=\inf\{t\ge0:d_N(t)\le\epsilon\},\quad m_N=t_N(1/2).
+\]
+The maximum is over all physical states. For fixed $0<\epsilon<1/2$ and large $N$,
+\[
+ m_N=\Theta(\log N),\qquad
+ 0<c_\epsilon\le t_N(\epsilon)-t_N(1-\epsilon)\le C_\epsilon<\infty.
+\]
+For every $0<\zeta<1$, the worst-case trace distance exhibits cutoff:
+\[
+ d_N((1-\zeta)m_N)\longrightarrow1,\qquad d_N((1+\zeta)m_N)\longrightarrow0 .
+\]
+
+\bigskip
+\noindent\textbf{Three inequalities}\par
+\medskip
+\noindent\emph{Logarithmic lower bound.}\hfill\proofpage{3}{Proposition 2.1}\par
+Separated Pauli tests give, for all sufficiently large $N$,
+\begin{equation*}
+ d_N(c_*\log N)\ge 1-C\frac{\log N}{\sqrt N},
+ \qquad c_*=\frac{e^{-4\beta}}{256q_{\rm cell}g_+}.
+ \tag{I}
+\end{equation*}
+Here $q_{\rm cell}=4$ bounds the number of qubits assigned to a cell.
+
+\bigskip
+\noindent\emph{Entropy one unit before the threshold.}\hfill\proofpage{20}{Proposition 5.1}\par
+Fix $0<c\le C<\infty$ and $0<\epsilon<1$. For large $N$ and $c\log N\le t\le C\log N$,
+\begin{equation*}
+ d_N(t)\le1-\epsilon\quad\Longrightarrow\quad
+ \sup_\rho D(P_{t-1,*}\rho\Vert\sigma)\le E_\epsilon.
+ \tag{II}
+\end{equation*}
+The bound depends on $c,C,\epsilon$ and the fixed model data, uniformly in $N$.
+
+\bigskip
+\noindent\emph{Temporal regularity.}\hfill\proofpage{24}{Proposition 6.1}\par
+Let $T_t$ be a finite-dimensional quantum Markov semigroup with faithful stationary
+state $\sigma$ and KMS self-adjoint, nonpositive generator. If $D(\rho\Vert\sigma)\le E$,
+then for $u>0$, $h\ge0$ and $\lambda>1$,
+\begin{equation*}
+ \tfrac12\|T_{u+h,*}\rho-T_{u,*}\rho\|_1
+ \le 2\sqrt{\frac{E+\log2}{\log\lambda}}+\frac{h\sqrt\lambda}{2eu}.
+ \tag{III}
+\end{equation*}
+\newpage
+\noindent\textbf{From the three estimates to cutoff}\hfill\proofpage{25}{Proof of Theorem 1.1}\par
+\bigskip
+\noindent\textbf{Mixing time.}
+By (I), $d_N(c_*\log N)$ tends to one. Hence $t_N(\epsilon)\ge c_*\log N$
+for each fixed $0<\epsilon<1$ and sufficiently large $N$.
+In the other direction, the uniform entropy contraction of
+\proofpage{2}{Eq. (2.1)} gives
+\[
+ D(P_{t,*}\rho\Vert\sigma)\le e^{-2\alpha t}D(\rho\Vert\sigma)
+ \le e^{-2\alpha t}(\log 2+8\beta)N .
+\]
+Pinsker's inequality gives $t_N(\epsilon)=O_\epsilon(\log N)$.
+Thus both endpoints of any fixed complementary window lie in the time band of (II).
+
+\bigskip
+\noindent\textbf{Window upper bound.}
+Fix $0<\epsilon<1/2$. Write
+\[
+ \tau=t_N(1-\epsilon),\qquad h_N=t_N(\epsilon)-\tau.
+\]
+At $\tau$, (II) bounds the relative entropy of \emph{every} state
+$\omega_\rho=P_{\tau-1,*}\rho$ by $E_\epsilon$. Starting from $\omega_\rho$
+and evolving for $1+s$ units gives
+\[
+ d_N(\tau+s)\le\sqrt{E_\epsilon/2}\,e^{-\alpha(1+s)} .
+\]
+A fixed $s$ makes this at most $\epsilon$, so $h_N\le C_\epsilon$.
+
+\bigskip
+\noindent\textbf{Window lower bound.}
+Choose $\rho$ attaining $d_N(\tau)=1-\epsilon$.
+The same trajectory has distance at most $\epsilon$ at $\tau+h_N$.
+It must therefore travel at least $g=1-2\epsilon$ in trace distance.
+Since (II) applies one unit before $\tau$, we may use (III) with
+$u=1$ and initial state $\omega_\rho$:
+\[
+ g\le\tfrac12\|P_{1+h_N,*}\omega_\rho-P_{1,*}\omega_\rho\|_1
+ \le 2\sqrt{\frac{E_\epsilon+\log2}{\log\lambda}}+
+       \frac{h_N\sqrt\lambda}{2e}.
+\]
+Choose $\log\lambda=16(E_\epsilon+\log2)/g^2$. The first term equals $g/2$,
+so $h_N\ge eg/\sqrt\lambda>0$ uniformly in $N$.
+
+\bigskip
+\noindent\textbf{Cutoff.}
+For any $0<\epsilon<1$, put $\delta=\min\{\epsilon,1-\epsilon,1/4\}$.
+Both $t_N(\epsilon)$ and $m_N$ lie in the window with endpoints
+$t_N(1-\delta)$ and $t_N(\delta)$. Thus
+\[
+ |t_N(\epsilon)-m_N|\le C_\delta,\qquad
+ \frac{t_N(\epsilon)}{m_N}\longrightarrow1 .
+\]
+Monotonicity gives the two limits on page 1.
+
+\vfill
+\noindent\proofpage{1}{Full proof}\hfill
+\proofpage{5}{Regional estimates}\hfill
+\proofpage{15}{Local entropy and affinity}
+\end{document}
