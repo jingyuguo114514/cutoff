@@ -1,0 +1,43 @@
+Excluded 734 unsafe code-generation axiom entries. No local kernel axioms.
+Audited 300 modules, 17730 safe declarations, 10994 theorems (including generated declarations).
+Axioms in the transitive dependencies: [propext, Quot.sound, Classical.choice]
+Cutoff.Hot.Main.cutoff {q : ℕ} {η : ℝ} (D R : ℕ) (hq : 2 ≤ q) (hη : 0 ≤ η) :
+  ∃ z δ,
+    0 < δ ∧ ∀ (j : Cutoff.Hot.SourceComparison.Filters), Cutoff.Hot.Main.Conclusion D R (q ^ 2) (q ^ 2 - 1) q η δ z j
+'Cutoff.Hot.Main.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cutoff.Hot.Assembly.uniform (D R q : ℕ) (hq : 2 ≤ q) :
+  ∃ z θ δ,
+    0 < θ ∧
+      Cutoff.Hot.Bands.Small δ z.j ∧
+        (∀ (b : ℝ),
+            0 ≤ b →
+              b ≤ θ →
+                Cutoff.Hot.Bands.width D R (q ^ 2) b ≤ δ ∧
+                  2 * b * ↑(Cutoff.Hot.Nested.width D R) < 1 ∧
+                    Cutoff.Hot.Clusters.eta (Cutoff.Hot.Nested.width D R) q b ≤ Cutoff.Hot.Assembly.budget D R) ∧
+          ∀ (j : Cutoff.Hot.SourceComparison.Filters),
+            Cutoff.Hot.Main.Conclusion D R (q ^ 2) (q ^ 2 - 1) q (Cutoff.Hot.Assembly.budget D R) θ z j
+'Cutoff.Hot.Assembly.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cutoff.Hot.Distribution.singular {ι J : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {D R n d q N : ℕ} {L : Fin D → ℕ}
+  [Nonempty (Cutoff.Hot.Regions.Site L)] [Fintype J] [DecidableEq J] {β b w K C c η ε μ α : ℝ}
+  {m : Cutoff.Hot.Sites.Data L ι J R n β b} {T : Finset J} {u : Cutoff.Hot.Sites.Realization m}
+  {k : Cutoff.Hot.Entropy.Calculus ι} (B : Cutoff.Hot.Density.Physical u T) (f : Cutoff.Hot.Ordinary.Spectral k)
+  (a : Cutoff.Hot.Erased.Inputs m T q w k) {X : CKGCutoff.Op ι}
+  {F : Cutoff.Hot.Retained.Index D N → ℝ → CKGCutoff.Op ι → ℝ}
+  (chart :
+    ∀ (v : Cutoff.Hot.Retained.Index D N),
+      Cutoff.Hot.ProductReference.Layout q N K η B (Cutoff.Hot.Density.sigma (Cutoff.Hot.Density.omega m T w)) v (F v))
+  (reg :
+    ∀ (ν : Type) [inst : Fintype ν] [inst_1 : DecidableEq ν] [inst_2 : Nonempty ν], Cutoff.Hot.FilterDecay.Regular ν)
+  (o : CKGCutoff.RootOrder) (h : Cutoff.Hot.Variation.Small D R n b) (hd : 1 ≤ d)
+  (model : Cutoff.Hot.Retained.Global D R n d q N b B.gen (Cutoff.Hot.Density.sigma (Cutoff.Hot.Density.omega m T w)))
+  (num : Fintype.card (Cutoff.Hot.Regions.Site L) = N) (dim : Fintype.card ι = q ^ N)
+  (sm : Cutoff.Hot.ChargeScale.Small D R n q α μ b) (hk : 1 ≤ K)
+  (ready : Cutoff.Hot.LayoutScale.Ready D R n d q N K C c η ε) (big : Cutoff.Hot.ChargeScale.Large D R n q K μ N)
+  (law : Cutoff.Hot.Flags.TensorLog) (x : CKGCutoff.IsDensityMatrix X) :
+  let Y := Cutoff.Hot.Erased.entropy B f w X;
+  let Z := fun t => (Cutoff.Hot.Retained.average fun v => F v t X) + Cutoff.Hot.Continuity.tol N 10;
+  let A := Cutoff.Hot.ChargeScale.time D R n q K μ N;
+  CKGCutoff.RelativeEntropy X (Cutoff.Hot.Density.sigma (Cutoff.Hot.Density.omega m T w)) (Y 0) ∧
+    (∀ (t : ℝ), 0 < t → Y t + A * deriv Y t ≤ Z t) ∧ Cutoff.Hot.Distribution.Tested Y Z A
+'Cutoff.Hot.Distribution.singular' depends on axioms: [propext, Classical.choice, Quot.sound]

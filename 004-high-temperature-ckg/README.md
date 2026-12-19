@@ -39,3 +39,23 @@ tectonic 004-high-temperature-ckg-proof-guide.tex
 ```
 
 **AI statement.** The original research run used Pharos with GPT-6.1 Sol. GPT-6.2 Sol was used in manuscript preparation.
+
+## Lean 4
+
+[ZIP · 300 modules](004-high-temperature-ckg-lean.zip) · [Theorem signatures and axiom audit](Lean-audit.txt)
+
+The main entry point is `Cutoff.Hot.Assembly.uniform`. The formal result uses explicit mathematical inputs. Applications must supply the following data.
+
+Filters and systems carrying spectral, entropy, test and layout data.
+
+Extract the archive and open `004-high-temperature-ckg/Lean/`. The archive contains the sources, a dependency manifest, a theorem index, build records and an audit driver. The manifest pins dependency revisions. Lake retrieves the packages separately.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The default targets passed an incremental build with Lean 4.19.0. The audit covered all 300 local proof modules. Its axiom check does not discharge the hypotheses shown in the signatures.
+
+Archive SHA-256 | `bf2ab01a464a7f0f1e47ed33fa3707f0d55cae79821c9746548e185e9bb17999`
