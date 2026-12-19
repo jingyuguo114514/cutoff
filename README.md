@@ -4,10 +4,10 @@ Four results on the time it takes a quantum spin system to approach thermal equi
 
 | Project | Authors | Guide | Proof |
 | --- | --- | --- | --- |
-| [001 · 1D CKG · Noncommuting](001-1d-ckg/) | Li Gao · *Curated by* Jingyu Guo · Sihao Wang | [2 pp.](001-1d-ckg/001-1d-ckg-proof-guide.pdf) | [Raw draft · 33 pp.](001-1d-ckg/001-1d-ckg-raw-draft.pdf) |
+| [001 · 1D CKG · Noncommuting](001-1d-ckg/) | *Curated by* Li Gao · Jingyu Guo · Sihao Wang | [2 pp.](001-1d-ckg/001-1d-ckg-proof-guide.pdf) | [Raw draft · 33 pp.](001-1d-ckg/001-1d-ckg-raw-draft.pdf) |
 | [002 · 1D Davies · Commuting](002-1d-davies/) | *Curated by* Jingyu Guo · Sihao Wang | [2 pp.](002-1d-davies/002-1d-davies-proof-guide.pdf) | [Raw draft · 31 pp.](002-1d-davies/002-1d-davies-raw-draft.pdf) |
-| [003 · 2D Davies · Toric code](003-2d-toric-code/) | Li Gao · *Curated by* Jingyu Guo · Cambyse Rouzé · Sebastian Stengele | [2 pp.](003-2d-toric-code/003-2d-toric-code-proof-guide.pdf) | [Raw draft · 26 pp.](003-2d-toric-code/003-2d-toric-code-raw-draft.pdf) |
-| [004 · Higher-dimensional CKG · High temperature, noncommuting](004-high-temperature-ckg/) | Li Gao · *Curated by* Jingyu Guo · et al. | [2 pp.](004-high-temperature-ckg/004-high-temperature-ckg-proof-guide.pdf) | [Raw draft · 51 pp.](004-high-temperature-ckg/004-high-temperature-ckg-raw-draft.pdf) |
+| [003 · 2D Davies · Toric code](003-2d-toric-code/) | *Curated by* Li Gao · Jingyu Guo · Cambyse Rouzé · Sebastian Stengele | [2 pp.](003-2d-toric-code/003-2d-toric-code-proof-guide.pdf) | [Raw draft · 26 pp.](003-2d-toric-code/003-2d-toric-code-raw-draft.pdf) |
+| [004 · Higher-dimensional CKG · High temperature, noncommuting](004-high-temperature-ckg/) | *Curated by* Li Gao · Jingyu Guo · et al. | [2 pp.](004-high-temperature-ckg/004-high-temperature-ckg-proof-guide.pdf) | [Raw draft · 51 pp.](004-high-temperature-ckg/004-high-temperature-ckg-raw-draft.pdf) |
 
 ## Common result
 
