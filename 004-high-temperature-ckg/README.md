@@ -1,6 +1,6 @@
 # 004 · Higher-dimensional CKG · High temperature, noncommuting
 
-Li Gao · *Curated by* Jingyu Guo · et al.
+*Curated by* Li Gao · Jingyu Guo · et al.
 
 [Proof guide · 2 pages](004-high-temperature-ckg-proof-guide.pdf) · [Full proof · Raw draft · 51 pages](004-high-temperature-ckg-raw-draft.pdf) · [All projects](../README.md)
 
