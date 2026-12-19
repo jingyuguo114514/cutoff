@@ -39,3 +39,23 @@ tectonic 003-2d-toric-code-proof-guide.tex
 ```
 
 **AI statement.** The authors used GPT-6.2 Sol in this work.
+
+## Lean 4
+
+[ZIP · 195 modules](003-2d-toric-code-lean.zip) · [Theorem signatures and axiom audit](Lean-audit.txt)
+
+The main entry point is `Cutoff.Toric.Main.cutoff`. The formal result uses explicit mathematical inputs. Applications must supply the following data.
+
+CSS and bath data, regional and closed-patch coordinates, tensor and entropy inequalities.
+
+Extract the archive and open `003-2d-toric-code/Lean/`. The archive contains the sources, a dependency manifest, a theorem index, build records and an audit driver. The manifest pins dependency revisions. Lake retrieves the packages separately.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The default targets passed an incremental build with Lean 4.19.0. The audit covered all 195 local proof modules. Its axiom check does not discharge the hypotheses shown in the signatures.
+
+Archive SHA-256 | `3e96c2c23a796fa7ad9f14404bbb49540fac272efea1fc61cbf1a3316cbb5f73`

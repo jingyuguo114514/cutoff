@@ -1,0 +1,16 @@
+Excluded 725 unsafe code-generation axiom entries. No local kernel axioms.
+Audited 195 modules, 14485 safe declarations, 9071 theorems (including generated declarations).
+Axioms in the transitive dependencies: [propext, Quot.sound, Classical.choice]
+Cutoff.Toric.Main.cutoff {q : ℕ} {β g G : ℝ} (rules : CKGCutoff.QuantumRules)
+  (peak : CKGCutoff.ReadoutProof.HermitianPeak) (hG : 0 < G) (hb : 0 ≤ β) (hg : 0 < g) (hq : 0 < q)
+  (M : Cutoff.Toric.Regional.Index β) (K : ℕ) : Cutoff.Toric.Main.Conclusion M g G q K
+'Cutoff.Toric.Main.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cutoff.Toric.Main.limits {q : ℕ} {β g G δ : ℝ} (rules : CKGCutoff.QuantumRules)
+  (peak : CKGCutoff.ReadoutProof.HermitianPeak) (hG : 0 < G) (hb : 0 ≤ β) (hg : 0 < g) (hq : 0 < q)
+  (M : Cutoff.Toric.Regional.Index β) (K : ℕ) {V : ℕ → ℕ} (v : Filter.Tendsto V Filter.atTop Filter.atTop)
+  (F : (i : ℕ) → Cutoff.Toric.Windows.System M g G q K (V i)) (p : 0 < δ) (u : δ < 1) :
+  Filter.Tendsto (fun i => Cutoff.Toric.Windows.dist (F i) ((1 - δ) * Cutoff.Toric.Main.median (F i))) Filter.atTop
+      (nhds 1) ∧
+    Filter.Tendsto (fun i => Cutoff.Toric.Windows.dist (F i) ((1 + δ) * Cutoff.Toric.Main.median (F i))) Filter.atTop
+      (nhds 0)
+'Cutoff.Toric.Main.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
