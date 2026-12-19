@@ -11,14 +11,14 @@ Four results on the time it takes a quantum spin system to approach thermal equi
 
 ## Common result
 
-Write $d_N(t)$ for the worst-case trace distance to the Gibbs state over all physical initial states, $t_N(\epsilon)$ for its first crossing of $\epsilon$, and $m_N=t_N(1/2)$. For fixed $0<\epsilon<1/2$,
+Write $d_N(t)$ for the worst-case trace distance to the Gibbs state over all physical initial states, $t_N(\epsilon)$ for its first crossing of $\epsilon$, and $m_N=t_N(1/2)$. For fixed $0 < \epsilon < 1/2$,
 
 $$
 m_N=\Theta(\log N),\qquad
-0<c_\epsilon\le t_N(\epsilon)-t_N(1-\epsilon)\le C_\epsilon<\infty.
+0 \lt c_{\epsilon} \le t_N(\epsilon) - t_N(1-\epsilon) \le C_{\epsilon} \lt \infty.
 $$
 
-For each fixed $0<\delta<1$, the distance at $(1-\delta)m_N$ tends to one and the distance at $(1+\delta)m_N$ tends to zero. The model assumptions and the range of volumes are stated separately in each project.
+For each fixed $0 < \delta < 1$, the distance at $(1-\delta)m_N$ tends to one and the distance at $(1+\delta)m_N$ tends to zero. The model assumptions and the range of volumes are stated separately in each project.
 
 ## Reading the proofs
 
